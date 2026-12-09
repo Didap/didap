@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DidapButton from '~/components/DidapButton.vue'
+import ListItem from '~/components/ListItem.vue'
 import MediaSlot from '~/components/MediaSlot.vue'
 import RichText from '~/components/RichText.vue'
 import StatusPill from '~/components/StatusPill.vue'
@@ -231,22 +232,13 @@ useSeoMeta({
             {{ typeset(project.features.title) }}
           </h2>
           <ul>
-            <li
+            <ListItem
               v-for="f in project.features.items"
               :key="f.name"
-              class="
-                grid gap-1 border-t border-ink py-5
-                md:grid-cols-[302fr_954fr] md:gap-6
-              "
-            >
-              <span class="text-body">{{ typeset(f.name) }}</span>
-              <span class="
-                text-base/normal opacity-70
-                md:pt-px
-              ">
-                {{ typeset(f.desc) }}
-              </span>
-            </li>
+              :name="typeset(f.name)"
+              :desc="typeset(f.desc)"
+              class="md:grid-cols-[302fr_954fr]"
+            />
           </ul>
         </div>
       </section>
@@ -335,22 +327,13 @@ useSeoMeta({
               v-if="project.event.items?.length"
               class="w-full"
             >
-              <li
+              <ListItem
                 v-for="item in project.event.items"
                 :key="item.name"
-                class="
-                  grid gap-1 border-t border-ink py-5
-                  md:grid-cols-[1fr_2fr] md:gap-6
-                "
-              >
-                <span class="text-body">{{ typeset(item.name) }}</span>
-                <span class="
-                  text-base/normal opacity-70
-                  md:pt-px
-                ">
-                  {{ typeset(item.desc) }}
-                </span>
-              </li>
+                :name="typeset(item.name)"
+                :desc="typeset(item.desc)"
+                class="md:grid-cols-[1fr_2fr]"
+              />
             </ul>
             <DidapButton :to="localePath('/contact')">
               {{ project.event.cta }}

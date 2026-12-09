@@ -218,6 +218,7 @@ watch(active, (now, before) => {
       :line="dockSay?.line"
       :to="dockProduct ? localePath(`/work/${dockProduct.slug}`) : undefined"
       :label="dockProduct ? `${t('home.featured_more')}: ${dockProduct.name}` : undefined"
+      :name="dockProduct?.name"
       @form="openDrawer"
     />
 

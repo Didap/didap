@@ -17,6 +17,13 @@ import DidiChatPanel from '~/components/DidiChatPanel.vue'
 // titolo sopra (`title`) se c'è. Nella frase `**così**` è in grassetto
 // (boldParts): titolo e grassetti si scrivono con il resto.
 //
+// Le forme sono i componenti Mobile del Figma: la nuvoletta è "Scheda
+// progetto" (carta, bordo ink da 2.5, ombra piena 4/5, sotto la frase
+// "Scopri <nome>" con la freccia verde), Didi è "Didi angolo" (grande e
+// tagliato dal bordo in basso dello schermo), l'invito è "Pillola
+// Scrivici" (rossa, una riga). `name` è il nome del prodotto nella riga
+// del link.
+//
 // Toccare Didi, o l'invito "Scrivici" accanto a lui, apre nella
 // nuvoletta la chat con Didi (DidiChatPanel), la stessa della chiusura:
 // evento `form` per il modulo. Si richiude toccando di nuovo Didi, con la
@@ -27,6 +34,7 @@ const props = defineProps<{
   line?: string
   to?: string
   label?: string
+  name?: string
 }>()
 const emit = defineEmits<{ form: [type: ProjectType | '', message: string] }>()
 
@@ -146,7 +154,7 @@ if (import.meta.client) {
   <div
     class="
       pointer-events-none fixed inset-x-0 bottom-0 z-40 page-x flex max-w-none
-      flex-col-reverse items-start gap-3
+      flex-col-reverse items-start gap-6.5
       pb-[max(16px,env(safe-area-inset-bottom))]
       transition-[opacity,translate,visibility] duration-500
       screens:hidden
@@ -156,39 +164,38 @@ if (import.meta.client) {
       jump ? 'transition-none' : '',
     ]"
   >
-    <!-- La riga di Didi: lui a sinistra, a destra l'invito a scrivergli,
-         sempre visibile; sparisce solo con la chat aperta -->
-    <div
-      class="relative z-1 flex w-full items-end justify-between gap-3"
+    <!-- Didi nell'angolo: tagliato dal bordo dello schermo, fuori dalla
+         colonna (fissato al contenitore, che tocca il fondo) -->
+    <button
+      type="button"
+      class="
+        pointer-events-auto absolute bottom-[-31px] left-1.5 z-1 rounded-full
+        focus-visible:outline-2 focus-visible:outline-paper-light
+      "
+      :aria-expanded="chat"
+      :aria-controls="chat ? 'dock-chat' : undefined"
+      :aria-label="chat ? t('didi.close') : t('didi.open')"
+      @click="toggle"
     >
-      <button
-        type="button"
+      <img
+        src="/brand/didi-testa-sticker.svg"
+        alt=""
+        width="240"
+        height="222"
+        ref="didiImg"
+        data-dock-didi
         class="
-          pointer-events-auto -m-1 shrink-0 rounded-full p-1
-          focus-visible:outline-2 focus-visible:outline-paper-light
+          h-[99px] w-auto origin-bottom transition-transform duration-200
+          active:scale-95
         "
-        :aria-expanded="chat"
-        :aria-controls="chat ? 'dock-chat' : undefined"
-        :aria-label="chat ? t('didi.close') : t('didi.open')"
-        @click="toggle"
+        :class="speaking || thinking ? 'dock-speaking' : ''"
       >
-        <img
-          src="/brand/didi-testa-sticker.svg"
-          alt=""
-          width="240"
-          height="222"
-          ref="didiImg"
-          data-dock-didi
-          class="
-            h-[62px] w-auto origin-bottom
-            drop-shadow-[0_6px_14px_rgb(22_20_18/0.35)] transition-transform
-            duration-200
-            active:scale-95
-          "
-          :class="speaking || thinking ? 'dock-speaking' : ''"
-        >
-      </button>
+    </button>
 
+    <!-- L'invito a scrivergli, a destra di Didi, sempre visibile; sparisce
+         solo con la chat aperta. Rosso come la chiusura, dove si scrive
+         a Didi -->
+    <div class="relative z-1 flex h-12 w-full items-end justify-end">
       <Transition
         enter-from-class="opacity-0 translate-x-2"
         leave-to-class="opacity-0"
@@ -199,9 +206,8 @@ if (import.meta.client) {
           v-if="!chat"
           type="button"
           class="
-            group pointer-events-auto flex items-center gap-3 rounded-full
-            bg-red py-1.5 pr-1.5 pl-5 text-left text-paper-light
-            shadow-[0_8px_22px_rgb(22_20_18/0.4)]
+            pointer-events-auto -mr-1.5 h-12 rounded-full bg-red px-4
+            text-[12.5px]/4 font-semibold tracking-[0.06em] whitespace-nowrap uppercase text-paper-light
             transition-[background-color,scale] duration-200
             hover:bg-ink
             focus-visible:outline-2 focus-visible:outline-offset-2
@@ -212,39 +218,16 @@ if (import.meta.client) {
           aria-expanded="false"
           @click="toggle"
         >
-          <!-- Rosso come la chiusura, dove si scrive a Didi; il cerchio con
-               la freccia come l'invio della chat: si tocca -->
-          <span class="grid leading-tight">
-            <span class="text-[12px] opacity-85">{{ t('home.dock_ask') }}</span>
-            <span class="text-button">{{ t('home.dock_cta') }}</span>
-          </span>
-          <span
-            class="
-              flex size-10 shrink-0 items-center justify-center rounded-full
-              bg-paper-light text-red transition-colors duration-200
-              group-hover:text-ink
-            "
-            aria-hidden="true"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 14 14"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            ><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" /></svg>
-          </span>
+          {{ t('home.dock_ask') }} {{ t('home.dock_cta') }}
         </button>
       </Transition>
     </div>
 
-    <!-- La nuvoletta e la sua coda sono una forma sola: entrano ed escono
-         insieme, con un'unica ombra che segue il contorno di tutte e due.
-         La forma e l'ombra stanno su uno strato loro, che non cambia
-         mentre la frase si scrive: il drop-shadow non si ricalcola a ogni
-         lettera. Cambiando prodotto la nuvoletta resta e riscrive solo la
-         frase; fra descrizione e chat cambia solo quello che c'è dentro -->
+    <!-- La nuvoletta (Scheda progetto): la forma, col bordo e l'ombra
+         piena, sta su uno strato suo, che non cambia mentre la frase si
+         scrive. Cambiando prodotto la nuvoletta resta e riscrive solo la
+         frase; fra descrizione e chat cambia solo quello che c'è dentro.
+         Larga quasi tutto lo schermo: 14 dai bordi -->
     <Transition
       enter-from-class="bubble-from"
       leave-to-class="bubble-from"
@@ -254,26 +237,25 @@ if (import.meta.client) {
       <div
         v-if="bubble"
         class="
-          bubble-origin pointer-events-auto relative w-full text-ink
-          transition-[height] duration-350 ease-vintage
+          bubble-origin pointer-events-auto relative -mx-1.5 w-[calc(100%+12px)]
+          text-ink transition-[height] duration-350 ease-vintage
           motion-reduce:transition-none
         "
         :style="height ? { height: `${height}px` } : undefined"
       >
         <div
-          class="absolute inset-0 drop-shadow-[0_10px_22px_rgb(22_20_18/0.3)]"
+          class="
+            absolute inset-0 rounded-3xl border-[2.5px] border-ink
+            bg-paper-light shadow-[4px_5px_0_var(--color-ink)]
+          "
           aria-hidden="true"
-        >
-          <div class="absolute inset-0 rounded-[38px] bg-paper-light" />
-          <DidiTail />
-        </div>
+        />
         <!-- Al tocco su Didi cambia subito il contenuto, il nuovo entra
              piano e la forma cresce o si restringe fino alla sua misura.
              Lo strato taglia quello che esce mentre la forma corre,
              ancorato in basso: la chat sale da Didi -->
         <div class="
-          relative flex h-full flex-col justify-end overflow-hidden
-          rounded-[38px]
+          relative flex h-full flex-col justify-end overflow-hidden rounded-3xl
         ">
           <div
             ref="content"
@@ -297,17 +279,16 @@ if (import.meta.client) {
               />
 
               <!-- La descrizione del prodotto: tutta la nuvoletta porta alla
-                   scheda. Lo dice il pulsantino verde con la freccia,
-                   flottante dopo la frase: si affianca a destra dell'ultima
-                   riga -->
+                   scheda. Sotto la frase, "Scopri <nome>" e il pulsantino
+                   verde con la freccia -->
               <NuxtLink
                 v-else-if="to"
                 key="product"
                 :to="to!"
                 :aria-label="label"
                 class="
-                  group flow-root rounded-[38px] px-5 pt-4 pb-5
-                  text-[clamp(1.0625rem,4.4vw,1.1875rem)]/[1.35] wrap-break-word
+                  group flex flex-col gap-3 rounded-3xl px-[20.5px] pt-[18.5px]
+                  pb-[16.5px] text-[17px]/6 wrap-break-word
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-paper-light
                 "
@@ -323,23 +304,31 @@ if (import.meta.client) {
                   :style="{ '--d': `${l.d}ms` }"
                 >{{ l.c }}</span></span>
                 <span
-                  class="
-                    float-right mt-1 ml-3 flex size-10 items-center
-                    justify-center rounded-full bg-green text-paper-light
-                    transition-[background-color,scale] duration-200
-                    group-hover:bg-ink
-                    group-active:scale-90
-                  "
+                  class="flex items-center justify-between gap-3"
                   aria-hidden="true"
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 14 14"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  ><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" /></svg>
+                  <span
+                    v-if="name"
+                    class="text-label"
+                  >{{ t('home.dock_discover', { name }) }}</span>
+                  <span
+                    class="
+                      ml-auto flex size-10 shrink-0 items-center justify-center
+                      rounded-full bg-green text-paper-light
+                      transition-[background-color,scale] duration-200
+                      group-hover:bg-ink
+                      group-active:scale-90
+                    "
+                  >
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 14 14"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    ><path d="M3.5 10.5 10.5 3.5M5 3.5h5.5V9" /></svg>
+                  </span>
                 </span>
               </NuxtLink>
 
@@ -349,7 +338,7 @@ if (import.meta.client) {
                 key="say"
                 aria-hidden="true"
                 class="
-                  rounded-[38px] px-5 pt-4 pb-5
+                  rounded-3xl px-5 pt-4 pb-5
                   text-[clamp(1.0625rem,4.4vw,1.1875rem)]/[1.35] wrap-break-word
                 "
               >

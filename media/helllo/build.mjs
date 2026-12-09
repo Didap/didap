@@ -1,6 +1,7 @@
-// Builds hero/index.html and splash/index.html from the key illustration of the Helllo
-// brand («Il logo è il cavo», Brand Guidelines 18), at twice the slot size (3840x2304,
-// 3840x1920): render at 24 fps and scale down to 1920 wide when encoding (media/README.md).
+// Builds splash/index.html from the key illustration of the Helllo brand («Il logo è il
+// cavo», Brand Guidelines 18), at twice the slot size (3840x1920): render at 24 fps and
+// scale down to 1920 wide when encoding (media/README.md). The product hero is the GIF
+// from the site Figma (media/helllo/figma/hero.gif), not built here.
 // Run: node media/helllo/build.mjs
 //
 // figma/illustrazione-chiave.svg is the Figma SVG export of that illustration.
@@ -147,11 +148,9 @@ const page = ({ id, width, height, scale }) => {
 `;
 };
 
-// Hero: the full slot, 1440x864 on the page. Splash: the home card shows only the
-// centre 1314x960 of the 2:1 frame, so the illustration stays inside it. Both are drawn
-// at twice the size and scaled down when encoded (see media/README.md), for smoother
-// edges while the lll are being written.
+// Splash: the home card shows only the centre 1314x960 of the 2:1 frame, so the
+// illustration stays inside it. Drawn at twice the size and scaled down when encoded
+// (see media/README.md), for smoother edges while the lll are being written.
 const X2 = 2;
-fs.writeFileSync(path.join(here, 'hero/index.html'), page({ id: 'hero', width: 1920 * X2, height: 1152 * X2, scale: 1.45 * X2 }));
 fs.writeFileSync(path.join(here, 'splash/index.html'), page({ id: 'splash', width: 1920 * X2, height: 960 * X2, scale: 1.1 * X2 }));
-console.log('hero/index.html, splash/index.html');
+console.log('splash/index.html');

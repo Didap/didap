@@ -183,8 +183,7 @@ in loop. La GIF originale sta in `media/helllo/figma/hero.gif` e si codifica cos
     ffmpeg -i media/helllo/figma/hero.gif -an -vf "scale=1440:864:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 24 -tune animation -g 9999 -r 24 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart public/covers/helllo-hero.mp4
 
 con `scale=960:576` per `helllo-hero-mobile.mp4`. I poster sono l'ultimo fotogramma (il logotipo
-intero: è quello che vede chi ha chiesto meno movimento). Il progetto `media/helllo/hero/` è
-l'hero di prima, con le persone dell'illustrazione: non è più in uso.
+intero: è quello che vede chi ha chiesto meno movimento).
 
 Lo splash della home è animato con l'illustrazione chiave del Figma del brand e le regole di
 motion delle linee guida (`media/helllo/build.mjs`, a 24 fps). Le composizioni sono a misura

@@ -1,5 +1,5 @@
 // Scrive home/index.html e home-mobile/index.html: lo sfondo della schermata di Helllo
-// nella home del sito. Gemello di build.mjs (che resta com'è per hero e splash).
+// nella home del sito. Gemello di build.mjs (che resta com'è per lo splash).
 // Racconta come funziona, senza parole da tradurre: le due persone dell'illustrazione chiave
 // (chi cerca lavoro a sinistra, chi assume a destra) ricevono ciascuna la scheda dell'altra
 // sul telefono, tutte e due dicono helllo, è un match (il cavo rosso le unisce sotto il

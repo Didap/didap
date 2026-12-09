@@ -1,5 +1,5 @@
 // The key illustration of the Helllo brand, read from the Figma export, and the pen that
-// writes the lll: shared by build.mjs (hero, splash) and parti.mjs (the other clips of the page).
+// writes the lll: shared by build.mjs (splash) and parti.mjs (the other clips of the page).
 // Everything here comes out of build.mjs unchanged.
 import fs from 'node:fs';
 import path from 'node:path';

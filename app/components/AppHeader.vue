@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import DidapButton from '~/components/DidapButton.vue'
+import LogoEsteso from '~/components/LogoEsteso.vue'
+import MobileBurger from '~/components/MobileBurger.vue'
+import MobileMenu from '~/components/MobileMenu.vue'
 
 // Componente "Nav" del Figma: Didi (la testa tonda, senza la D) a
 // sinistra, link Semibold 13 maiuscoli a 45 di distanza, CTA a destra.
@@ -8,6 +11,9 @@ import DidapButton from '~/components/DidapButton.vue'
 // (o il suo nome), che porta al prodotto e compare quando la testata
 // della scheda esce dallo schermo.
 // Didi lascia la nav per DidiGuide e ci ricade dall'alto quando torna.
+// Su telefono (sotto md) è Mobile/Header: il logotipo a sinistra e il
+// burger tondo (MobileBurger) a destra, niente altro; Didi sta
+// nell'angolo in basso (MobileDock).
 const props = defineProps<{ cream?: boolean; product?: boolean }>()
 
 const { t } = useI18n()
@@ -37,10 +43,6 @@ watch(
     menuOpen.value = false
   },
 )
-// Anche con un link che non cambia pagina (il modulo di contatto)
-function closeMenuOnLink(e: MouseEvent) {
-  if ((e.target as Element).closest('a')) menuOpen.value = false
-}
 </script>
 
 <template>
@@ -61,6 +63,10 @@ function closeMenuOnLink(e: MouseEvent) {
         aria-label="Didap - home"
         data-didi-link
       >
+        <LogoEsteso class="
+          h-6 w-auto
+          md:hidden
+        " />
         <img
           src="/brand/didi-testa.svg"
           alt=""
@@ -68,7 +74,8 @@ function closeMenuOnLink(e: MouseEvent) {
           height="200"
           data-didi-home
           class="
-            h-10 w-auto
+            hidden h-10 w-auto
+            md:block
             lg:h-12
           "
         >
@@ -98,7 +105,10 @@ function closeMenuOnLink(e: MouseEvent) {
       <div class="flex items-center justify-end gap-6">
         <div
           v-if="showProduct"
-          class="transition-[opacity,visibility] duration-300"
+          class="
+            hidden transition-[opacity,visibility] duration-300
+            md:block
+          "
           :class="{ 'invisible opacity-0': productAway }"
         >
           <a
@@ -140,34 +150,17 @@ function closeMenuOnLink(e: MouseEvent) {
             {{ t('nav.cta') }}
           </DidapButton>
         </span>
-        <button
-          type="button"
+        <MobileBurger
           class="
-            -mr-2 flex size-10 shrink-0 items-center justify-center
+            -mr-1.5
             lg:hidden
           "
+          :open="menuOpen"
           :aria-expanded="menuOpen"
           aria-controls="mobile-menu"
           :aria-label="menuOpen ? t('nav.close_menu') : t('nav.open_menu')"
           @click="menuOpen = !menuOpen"
-        >
-          <span class="relative block h-3 w-6">
-            <span
-              class="
-                absolute left-0 h-[1.5px] w-6 bg-ink transition-transform
-                duration-300
-              "
-              :class="menuOpen ? 'top-1.5 rotate-45' : 'top-0'"
-            />
-            <span
-              class="
-                absolute left-0 h-[1.5px] w-6 bg-ink transition-transform
-                duration-300
-              "
-              :class="menuOpen ? 'top-1.5 -rotate-45' : 'top-3'"
-            />
-          </span>
-        </button>
+        />
       </div>
     </div>
 
@@ -179,25 +172,7 @@ function closeMenuOnLink(e: MouseEvent) {
         lg:hidden
       "
     >
-      <nav
-        class="page-x flex flex-col gap-5 py-8"
-        @click="closeMenuOnLink"
-      >
-        <NuxtLink
-          v-for="l in links"
-          :key="l.id"
-          :to="l.to"
-          aria-current="false"
-          class="text-title"
-        >
-          {{ l.label }}
-        </NuxtLink>
-        <div class="flex items-center gap-6 pt-4">
-          <DidapButton :to="ctaPath">
-            {{ t('nav.cta') }}
-          </DidapButton>
-        </div>
-      </nav>
+      <MobileMenu @close="menuOpen = false" />
     </div>
   </header>
 </template>

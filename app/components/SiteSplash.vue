@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import type { AnimationItem } from 'lottie-web'
-
-// La splash della prima visita: il Lottie in public/splash (1920x1080,
-// 6 s, fondo trasparente). Didi entra dall'alto, cade dentro la D e
-// forma il logotipo. Lo script in testa alla pagina decide prima del
+// La splash della prima visita: il video dell'intro (utils/introVideo,
+// 16:9, 6 s). Didi entra dall'alto, cade dentro la D e forma il
+// logotipo, poi il video resta fermo sull'ultimo fotogramma prima che
+// la pagina compaia. Lo script in testa alla pagina decide prima del
 // primo disegno se mostrarla (classe `splash` su <html>): una volta
 // sola per browser, mai con meno movimento. Le pagine che non la
 // vogliono chiedono definePageMeta({ splash: false }): la home, dove la
@@ -21,17 +20,20 @@ useHead({
   }],
 })
 
-const player = ref<HTMLElement>()
+const video = ref<HTMLVideoElement>()
 const visible = ref(true)
 const leaving = ref(false)
-let anim: AnimationItem | null = null
+let started = false
 
 function finish() {
   if (leaving.value) return
   window.removeEventListener('keydown', onKey)
   // Saltata a metà: sparisce dal logo finito, non da Didi a mezz'aria
-  if (anim?.isLoaded) anim.goToAndStop(anim.totalFrames - 1, true)
-  else anim?.pause()
+  const v = video.value
+  if (v) {
+    v.pause()
+    if (started && v.duration) v.currentTime = v.duration
+  }
   try {
     localStorage.setItem(KEY, '1')
   }
@@ -40,8 +42,6 @@ function finish() {
   setTimeout(() => {
     document.documentElement.classList.remove('splash')
     visible.value = false
-    anim?.destroy()
-    anim = null
   }, 450)
 }
 
@@ -51,37 +51,29 @@ function onKey(e: KeyboardEvent) {
 
 async function play() {
   window.addEventListener('keydown', onKey)
-  // Con una rete lenta il sito non resta nascosto: se in 4 s l'animazione
-  // non è pronta, si passa alla pagina
+  // Con una rete lenta, o se il telefono non lascia partire il video, il
+  // sito non resta nascosto: se in 4 s non è partito, si passa alla pagina
   setTimeout(() => {
-    if (!anim?.isLoaded) finish()
+    if (!started) finish()
   }, 4000)
-  // Il player (la build solo SVG, senza espressioni) e l'animazione si
-  // scaricano insieme
-  let lottie, animationData
-  try {
-    [{ default: lottie }, animationData] = await Promise.all([
-      import('lottie-web/build/player/lottie_light'),
-      fetch('/splash/didap-intro.json').then(r => r.json()),
-    ])
-  }
-  catch {
+  const v = video.value
+  if (!v) {
     finish()
     return
   }
-  if (leaving.value || !player.value) return
+  v.src = introVideoSrc(window.innerWidth)
+  try {
+    await v.play()
+    started = true
+  }
+  catch {
+    finish()
+  }
+}
 
-  anim = lottie.loadAnimation({
-    container: player.value,
-    renderer: 'svg',
-    loop: false,
-    autoplay: true,
-    animationData,
-    // Ogni fotogramma si costruisce quando serve, non tutti all'avvio
-    rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true },
-  })
-  // Il logo resta fermo un attimo prima che la pagina compaia
-  anim.addEventListener('complete', () => setTimeout(finish, 600))
+// Il logo resta fermo un attimo prima che la pagina compaia
+function onEnded() {
+  setTimeout(finish, 600)
 }
 
 onMounted(() => {
@@ -91,7 +83,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
-  anim?.destroy()
 })
 </script>
 
@@ -101,10 +92,17 @@ onBeforeUnmount(() => {
     class="splash-screen fixed inset-0 z-100 overflow-hidden bg-paper"
     :class="leaving ? 'opacity-0' : ''"
   >
-    <div
-      ref="player"
-      class="size-full"
+    <video
+      ref="video"
+      class="splash-video size-full object-contain"
+      muted
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      disableremoteplayback
       aria-hidden="true"
+      tabindex="-1"
+      @ended="onEnded"
     />
     <button
       type="button"
@@ -135,5 +133,10 @@ html.splash .splash-screen {
 
 html.splash body {
   overflow: hidden;
+}
+
+/* Il fondo bianco del video si fonde con la carta della splash */
+.splash-video {
+  mix-blend-mode: multiply;
 }
 </style>

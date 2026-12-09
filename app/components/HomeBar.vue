@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import DidapButton from '~/components/DidapButton.vue'
+import LogoEsteso from '~/components/LogoEsteso.vue'
+import MobileBurger from '~/components/MobileBurger.vue'
+import MobileMenu from '~/components/MobileMenu.vue'
 
 // La barra della home a schermate: Didi a sinistra, "Lavoriamo insieme"
 // a destra. Sull'apertura non c'è (`shown` falso): sale via e torna con
@@ -9,13 +12,15 @@ import DidapButton from '~/components/DidapButton.vue'
 // chiari, ink su quelli scuri) le dà un fondo suo; sui fondi pieni non
 // serve. Didi è la versione adesivo, col contorno carta: regge su ogni
 // fondo senza alone. È quella della nav: DidiGuide la porta via e la
-// rimette qui. Su telefono la barra non c'è: Didi sta in basso a
+// rimette qui. Su telefono (sotto `screens`) è Mobile/Header del Figma:
+// il logotipo a sinistra e il burger tondo a destra, ink sul chiaro e
+// carta sullo scuro, col menu che scende dalla barra; Didi sta in basso a
 // sinistra (HomeDock). "Lavoriamo insieme" porta alla chiusura
 // rossa della home (con la corsa di useScreens) e sparisce quando la
 // chiusura è in scena (`cta` falso). È verde sui video; sui fondi pieni
 // (il verde e il giallo di Progetti) ink sul chiaro e carta sullo
 // scuro, se no il verde sparirebbe sul verde.
-withDefaults(
+const props = withDefaults(
   defineProps<{
     shown: boolean
     light: boolean
@@ -29,6 +34,12 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const ctaPath = useCtaPath()
 const didiAway = useDidiAway()
+const route = useRoute()
+
+const menuOpen = ref(false)
+watch(() => route.fullPath, () => {
+  menuOpen.value = false
+})
 </script>
 
 <template>
@@ -38,12 +49,12 @@ const didiAway = useDidiAway()
       justify-between
       transition-[color,background-color,opacity,translate,visibility]
       duration-500
-      max-screens:hidden
       lg:h-[97px]
     "
     :class="[
-      light ? 'text-ink' : 'text-paper-light',
-      shown ? '' : 'invisible -translate-y-full opacity-0',
+      light || menuOpen ? 'text-ink' : 'text-paper-light',
+      menuOpen ? 'bg-paper-light' : '',
+      shown || menuOpen ? '' : 'invisible -translate-y-full opacity-0',
     ]"
   >
     <!-- Le due sfumature, una per tono: si incrociano con l'opacità -->
@@ -73,6 +84,13 @@ const didiAway = useDidiAway()
       aria-label="Didap - home"
       data-didi-link
     >
+      <LogoEsteso
+        :dark="!light && !menuOpen"
+        class="
+          h-6 w-auto
+          screens:hidden
+        "
+      />
       <img
         src="/brand/didi-testa-sticker.svg"
         alt=""
@@ -80,7 +98,8 @@ const didiAway = useDidiAway()
         height="222"
         data-didi-home
         class="
-          h-11 w-auto
+          hidden h-11 w-auto
+          screens:block
           lg:h-[53px]
         "
       >
@@ -90,9 +109,36 @@ const didiAway = useDidiAway()
       :to="ctaPath"
       :ink="!surface && light"
       :paper="!surface && !light"
+      class="max-screens:hidden"
       :class="cta ? '' : 'invisible opacity-0'"
     >
       {{ t('nav.cta') }}
     </DidapButton>
+
+    <MobileBurger
+      class="
+        -mr-1.5
+        screens:hidden
+      "
+      :dark="!props.light && !menuOpen"
+      :open="menuOpen"
+      :aria-expanded="menuOpen"
+      aria-controls="home-menu"
+      :aria-label="menuOpen ? t('nav.close_menu') : t('nav.open_menu')"
+      @click="menuOpen = !menuOpen"
+    />
+
+    <!-- Il menu scende dalla barra: sotto, la carta della barra stessa -->
+    <div
+      v-show="menuOpen"
+      id="home-menu"
+      class="
+        absolute inset-x-0 top-full border-y-[1.5px] border-ink bg-paper-light
+        text-ink
+        screens:hidden
+      "
+    >
+      <MobileMenu @close="menuOpen = false" />
+    </div>
   </header>
 </template>

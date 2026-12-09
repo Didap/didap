@@ -1,4 +1,4 @@
-// Fills the generated parts of the Helllo clips that are not hero and splash (those come
+// Fills the generated parts of the Helllo clips that are not the splash (that one comes
 // from build.mjs), and copies into each project what it needs at render time.
 // Run: node media/helllo/parti.mjs
 //

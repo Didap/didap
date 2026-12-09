@@ -227,7 +227,10 @@ watch(active, (now, before) => {
       :active="active"
     />
 
-    <!-- Apertura -->
+    <!-- Apertura. Il video del logo (HomeLogo) si fonde con la carta
+         (multiply) dentro il contesto di screen-inner, isolato
+         dall'animazione d'uscita: per questo qui ha il fondo carta e
+         taglia ai suoi bordi il fotogramma, vuoto ai lati -->
     <section
       id="top"
       data-screen
@@ -236,8 +239,8 @@ watch(active, (now, before) => {
     >
       <div
         class="
-          screen-inner page-x grid h-full grid-rows-[1fr_auto] pt-24
-          pb-[max(28px,env(safe-area-inset-bottom))]
+          screen-inner page-x grid h-full grid-rows-[1fr_auto] overflow-clip
+          bg-paper pt-24 pb-[max(28px,env(safe-area-inset-bottom))]
         "
       >
         <div class="

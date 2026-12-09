@@ -1,78 +1,60 @@
 <script setup lang="ts">
-import type { AnimationItem } from 'lottie-web'
-
 // Il logo dell'apertura della home: a ogni visita Didi ci cade dentro,
-// col Lottie della splash (public/splash, 1920x1080). Lì il logo finito
-// sta in 265.05, 364.76 e misura 1396.75 x 400: il player è steso intorno
-// all'immagine ferma in modo che quel riquadro coincida con lei, e a
-// fine corsa torna l'immagine. Fuori dal riquadro non si taglia nulla:
-// Didi cade dall'alto dello schermo. Lo script in testa nasconde
-// l'immagine prima del primo disegno; con meno movimento, o se il Lottie
-// non arriva in tempo, resta lei.
+// col video dell'intro (utils/introVideo, 1920x1080). Lì il logo finito
+// sta in 265.05, 364.76 e misura 1396.75 x 400: il video è steso intorno
+// all'immagine ferma in modo che quel riquadro coincida con lei. Finita
+// la corsa resta fermo sull'ultimo fotogramma. Lo script in testa
+// nasconde l'immagine prima del primo disegno; con meno movimento, o se
+// il video non parte in tempo, resta lei.
 
-const SRC = '/splash/didap-intro.json'
 const CLASS = 'home-intro'
 
-// Lo script decide prima del primo disegno, e solo se l'animazione
-// partirà chiede subito il Lottie: chi ha chiesto meno movimento non lo
-// scarica
+// Lo script decide prima del primo disegno: chi ha chiesto meno
+// movimento non scarica il video
 useHead({
   script: [{
     key: CLASS,
     tagPosition: 'head',
-    innerHTML: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('${CLASS}');var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='${SRC}';document.head.appendChild(l)}}catch(e){}`,
+    innerHTML: `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('${CLASS}')}catch(e){}`,
   }],
 })
 
-const player = ref<HTMLElement>()
-// Il player entra con una dissolvenza: la D non scatta al primo fotogramma
+const video = ref<HTMLVideoElement>()
+// Il video entra con una dissolvenza: la D non scatta al primo fotogramma
 const shown = ref(false)
-let anim: AnimationItem | null = null
-// Ogni corsa ha il suo numero: un caricamento in ritardo non riparte
+// Ogni corsa ha il suo numero: un avvio in ritardo non riparte
 let run = 0
 
 function end() {
   run++
-  anim?.destroy()
-  anim = null
   shown.value = false
+  const v = video.value
+  if (v?.getAttribute('src')) {
+    v.pause()
+    v.removeAttribute('src')
+    v.load()
+  }
   document.documentElement.classList.remove(CLASS)
 }
 
 async function play() {
   end()
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const v = video.value
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const id = run
   document.documentElement.classList.add(CLASS)
-  // Con una rete lenta non si resta senza logo
-  setTimeout(() => id === run && !anim && end(), 3000)
+  // Con una rete lenta, o se il telefono non lascia partire il video
+  // (risparmio energetico), non si resta senza logo
+  setTimeout(() => id === run && !shown.value && end(), 3000)
+  v.src = introVideoSrc(v.clientWidth)
   try {
-    const [{ default: lottie }, animationData] = await Promise.all([
-      import('lottie-web/build/player/lottie_light'),
-      fetch(SRC).then(r => r.json()),
-    ])
-    if (id !== run || !player.value) return
-    anim = lottie.loadAnimation({
-      container: player.value,
-      renderer: 'svg',
-      loop: false,
-      autoplay: false,
-      animationData,
-      rendererSettings: { preserveAspectRatio: 'xMidYMid meet' },
-    })
-    // Il player taglia al riquadro del Lottie: Didi arriva da fuori
-    player.value.querySelector('[clip-path]')?.removeAttribute('clip-path')
-    anim.addEventListener('complete', end)
-    // Parte a pagina ferma, dopo il primo disegno: così i primi
-    // fotogrammi non si perdono nel caricamento
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
-    if (id !== run) return
-    shown.value = true
-    anim.play()
+    await v.play()
   }
   catch {
     if (id === run) end()
+    return
   }
+  if (id === run) shown.value = true
 }
 
 onMounted(play)
@@ -88,11 +70,17 @@ onBeforeUnmount(end)
       height="367"
       class="logo-still block h-auto w-full"
     >
-    <div
-      ref="player"
+    <video
+      ref="video"
       class="logo-player"
       :class="{ 'is-shown': shown }"
+      muted
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      disableremoteplayback
       aria-hidden="true"
+      tabindex="-1"
     />
   </h1>
 </template>
@@ -103,13 +91,19 @@ html.home-intro .logo-still {
 }
 
 /* Il fotogramma intero intorno al logo: 1920/1396.75 in larghezza,
-   1080/400 in altezza */
+   1080/400 in altezza. Il fondo bianco del video si fonde con la carta
+   (multiply: serve un fondo carta sotto, nel contesto della schermata).
+   Didi entra dal bordo alto del fotogramma: lì sfuma, non taglia */
 .logo-player {
   position: absolute;
   top: -91.19%;
   left: -18.976%;
   width: 137.462%;
   height: 270%;
+  max-width: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%);
   pointer-events: none;
   opacity: 0;
   transform: translateY(14px) scale(0.97);
@@ -121,9 +115,5 @@ html.home-intro .logo-still {
 .logo-player.is-shown {
   opacity: 1;
   transform: none;
-}
-
-.logo-player :deep(svg) {
-  overflow: visible;
 }
 </style>

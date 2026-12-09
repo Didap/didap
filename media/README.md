@@ -176,11 +176,20 @@ carta del marchio. Helllo è a 24 fps: `--fps 24`, e lo stesso nel render.
 
 ## Helllo
 
-Lo splash della home e l'hero sono animati con l'illustrazione chiave del Figma del brand e le
-regole di motion delle linee guida (`media/helllo/build.mjs`, a 24 fps). Le composizioni sono a
-misura doppia (3840x2304 e 3840x1920): si renderizzano con `--fps 24` e nella codifica si
-aggiunge `-vf scale=1920:-2:flags=area` (960 per l'hero da telefono), così i bordi delle lll
-mentre si scrivono restano puliti.
+L'hero è la GIF del Figma del sito (DIDAP Home & Project page, frame "Scheda prodotto · Helllo",
+livello Media/Immagine): il logotipo helllo che si scrive sul rosso, 1440x864, 4,5 s a 24 fps,
+in loop. La GIF originale sta in `media/helllo/figma/hero.gif` e si codifica così:
+
+    ffmpeg -i media/helllo/figma/hero.gif -an -vf "scale=1440:864:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 24 -tune animation -g 9999 -r 24 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart public/covers/helllo-hero.mp4
+
+con `scale=960:576` per `helllo-hero-mobile.mp4`. I poster sono l'ultimo fotogramma (il logotipo
+intero: è quello che vede chi ha chiesto meno movimento). Il progetto `media/helllo/hero/` è
+l'hero di prima, con le persone dell'illustrazione: non è più in uso.
+
+Lo splash della home è animato con l'illustrazione chiave del Figma del brand e le regole di
+motion delle linee guida (`media/helllo/build.mjs`, a 24 fps). Le composizioni sono a misura
+doppia (3840x2304 e 3840x1920): si renderizzano con `--fps 24` e nella codifica si aggiunge
+`-vf scale=1920:-2:flags=area`, così i bordi delle lll mentre si scrivono restano puliti.
 
 Ora tutta la scheda è animata, sempre a 24 fps e con le stesse regole: pair[0] il logo
 (`helllo-logo.svg`), pair[1] `scopri-telefono` (lo schermo `scopri-schermo`: Marta passa,

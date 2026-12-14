@@ -207,8 +207,9 @@ if (import.meta.client) {
           type="button"
           class="
             pointer-events-auto -mr-1.5 h-12 rounded-full bg-red px-4
-            text-[12.5px]/4 font-semibold tracking-[0.06em] whitespace-nowrap uppercase text-paper-light
-            transition-[background-color,scale] duration-200
+            text-[12.5px]/4 font-semibold tracking-[0.06em] whitespace-nowrap
+            text-paper-light uppercase transition-[background-color,scale]
+            duration-200
             hover:bg-ink
             focus-visible:outline-2 focus-visible:outline-offset-2
             focus-visible:outline-paper-light
@@ -250,6 +251,19 @@ if (import.meta.client) {
           "
           aria-hidden="true"
         />
+        <!-- La coda: piena, nera come l'ombra, scende dal bordo sotto
+             verso la bocca di Didi -->
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          class="
+            absolute top-[calc(100%-2px)] left-[44px] h-[27px] w-[54px] text-ink
+          "
+          aria-hidden="true"
+        ><path
+          d="M0 0H100C86 0 76 6 67 17C53 35 34 64 11 100C14 70 16 40 13 20C11 7 7 0 0 0Z"
+          fill="currentColor"
+        /></svg>
         <!-- Al tocco su Didi cambia subito il contenuto, il nuovo entra
              piano e la forma cresce o si restringe fino alla sua misura.
              Lo strato taglia quello che esce mentre la forma corre,

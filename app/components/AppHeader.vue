@@ -9,7 +9,8 @@ import MobileMenu from '~/components/MobileMenu.vue'
 // Niente selettore di lingua: la sceglie il browser. Alto 97. Variante
 // `product` (scheda prodotto): al posto della CTA il logo del prodotto
 // (o il suo nome), che porta al prodotto e compare quando la testata
-// della scheda esce dallo schermo.
+// della scheda esce dallo schermo. Un prodotto non ancora uscito (senza
+// `url`) mostra lo stesso il suo logo, che riporta in cima alla scheda.
 // Didi lascia la nav per DidiGuide e ci ricade dall'alto quando torna.
 // Su telefono (sotto md) è Mobile/Header: il logotipo a sinistra e il
 // burger tondo (MobileBurger) a destra, niente altro; Didi sta
@@ -31,7 +32,7 @@ const productSlug = computed(() =>
   props.product ? String(route.params.slug ?? '') : '',
 )
 const { project: productNav } = await useProductPage(productSlug)
-const showProduct = computed(() => props.product && productNav.value?.url)
+const showProduct = computed(() => props.product && (productNav.value?.url || productNav.value?.logo))
 // Il logo arriva quando la testata della scheda esce dallo schermo
 const heroPassed = useProductHeroPassed()
 const productAway = computed(() => !!productNav.value?.hero && !heroPassed.value)
@@ -113,11 +114,11 @@ watch(
         >
           <a
             v-if="productNav!.logo"
-            :href="productNav!.url"
-            target="_blank"
-            rel="noopener"
+            :href="productNav!.url ?? '#'"
+            :target="productNav!.url ? '_blank' : undefined"
+            :rel="productNav!.url ? 'noopener' : undefined"
             class="block"
-            :aria-label="t('nav.open_product', { name: productNav!.title })"
+            :aria-label="productNav!.url ? t('nav.open_product', { name: productNav!.title }) : undefined"
           >
             <img
               :src="productNav!.logo"

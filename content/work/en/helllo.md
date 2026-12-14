@@ -3,6 +3,7 @@ title: Helllo
 summary: The job app where both sides choose each other. Job seekers swipe through openings, companies swipe through people, and when both say Helllo the chat opens straight away.
 role: Jobs and recruiting
 cover: /covers/helllo-illustrazione.webp
+logo: /covers/helllo-wordmark.svg
 tags:
   - app
   - branding
@@ -19,10 +20,10 @@ hero:
   srcMobile: /covers/helllo-hero-mobile.mp4
   posterMobile: /covers/helllo-hero-mobile-poster.webp
   alt: "Two people pick up their phones and the three red l of the logo write themselves in one stroke from one phone to the other, like an old phone cord: they open their eyes and the words È un helllo! appear"
-intro: "Helllo connects people looking for work with the companies that are hiring. If both say Helllo it’s a match, and the chat opens with icebreaker questions ready to go."
+intro: "Helllo connects people looking for work with the companies that are hiring. Job seekers swipe through openings, companies swipe through people: if both say Helllo, it’s a match and the chat opens straight away, with icebreaker questions ready to go. No applications into the void, no “we’ll let you know”. It’s made for people looking for their first chance, even without experience, and for companies that want to meet people before their paperwork."
 challenge:
   title: Three l’s, one single thread.
-  body: "“Hello” couldn’t be registered, so the third l became the idea: the lll in one single stroke, like the cord of an old phone. The same mark works as logo, supergraphic and match animation."
+  body: "The name had to be a greeting, but “Hello” couldn’t be registered. The third l solved the trademark and became the idea: the lll are written in one single stroke, like the cord of an old phone connecting two people. The same mark works as logo, supergraphic and animation: when there’s a match, the lll write themselves from one phone to the other. We speak to everyone informally, in short sentences, one thing at a time."
 features:
   title: From the first hello to the interview.
   items:
@@ -32,12 +33,8 @@ features:
       desc: The match only comes when you’ve chosen each other.
     - name: Icebreakers
       desc: Ready-made questions to start talking without the awkwardness.
-    - name: No perfect CV
-      desc: It starts from what you can do and what you want to learn.
-    - name: Verified profiles
-      desc: Companies know it’s you, you know the company is real.
-    - name: For companies
-      desc: "Meet people before their résumé and book the interview in the chat."
+    - name: Interview from the chat
+      desc: Booked in two taps, on a video call or in person.
 model: "For people looking for their first chance, even without experience, and for companies that want to meet people before their paperwork. Friendly with everyone, one thing at a time."
 next: fanta-rainbow
 media:

@@ -206,5 +206,55 @@
     "file": "PDF, 400 KB, 16 slides.",
     "slide_label": "Slide {n} of {total}",
     "seo_description": "The kick-off slides of the Didap Safe Mobility Hack: the challenge, the deliverables, the judging criteria and the schedule."
+  },
+  "helllo": {
+    "screens": {
+      "label": "The screens",
+      "note": "These aren’t pictures: inside the phones you can scroll, tap and drag.",
+      "swipe": "Swipe sideways for the others.",
+      "open": {
+        "label": "1 · Opening",
+        "text": "The logo writes itself. Tap it to see it again."
+      },
+      "discover": {
+        "label": "2 · Discover",
+        "text": "Drag the card: right for helllo, left to pass."
+      },
+      "chat": {
+        "label": "3 · Match and chat",
+        "text": "Open a chat and write: they answer."
+      },
+      "profile": {
+        "label": "4 · Profile",
+        "text": "Scroll the profile inside the phone."
+      }
+    },
+    "brand": {
+      "label": "Brand identity",
+      "seeker": "Job seeker",
+      "company": "Company",
+      "tag": "It’s a",
+      "say": "helllo!",
+      "again": "Again",
+      "before": "Before the match",
+      "after": "It’s a helllo!",
+      "caption": "Two people and a cord with three loops. When both say helllo, the cord becomes the three l’s.",
+      "icon": "App icon with the three red l’s and the drawn portrait",
+      "icon_replay": "Write the icon’s lll again",
+      "palette": "Helllo palette and typography",
+      "copied": "Copied {hex}",
+      "red": "Red",
+      "blue": "Blue",
+      "sky": "Sky",
+      "crema": "Cream",
+      "night": "Night blue"
+    },
+    "people": {
+      "label": "Characters",
+      "seekers": "Job seekers",
+      "recruiters": "Recruiters",
+      "text": "Every character is one single line, blue or red, with constant weight and rounded ends. The outlines stay open: the lines stop before they touch. Minimal faces, with arched eyes, a J nose and a C ear, and hair made of curls that echo the lll of the logo. Behind them sits an offset cream square, always facing the same way, and the bust comes out of it.",
+      "hover": "Move the mouse: they look at you."
+    }
   }
 }

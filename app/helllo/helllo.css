@@ -1,0 +1,2062 @@
+/*
+  Helllo: la scheda prodotto interattiva (HellloStory.vue, engine.js).
+  Viene dall'artifact "Helllo · nuova pagina". Tutto sotto .helllo: le
+  classi dell'app (card, chip, view...) non escono dalla scheda. Il testo
+  della pagina usa gli stili del sito; dentro i telefoni, nella scena e
+  nella palette ci sono i caratteri di Helllo (Hanken Grotesk e Pacifico
+  da public/fonts/helllo, Bricolage Grotesque da Google Fonts).
+*/
+
+@font-face {
+  font-family: 'Hanken Grotesk';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/helllo/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Pacifico;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/helllo/pacifico-latin-400-normal.woff2') format('woff2');
+}
+
+/* l'avviso della palette copiata sta nel body, fuori dalla scheda */
+.hl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 60;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  background: #161412;
+  color: #fffbf2;
+  border-radius: 999px;
+  padding: 10px 18px;
+  transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hl-toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.helllo {
+  --h-red: #e93d29;
+  --h-blue: #225ad6;
+  --h-sky: #a8c8f9;
+  --h-crema: #f4e9e9;
+  --h-paper: #f9f7f8;
+  --h-night: #132a6b;
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- le quattro schermate ---------- */
+  .band {
+    background: var(--h-sky);
+    padding: 56px 40px 36px;
+  }
+
+  .row4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  .slot {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .pbox {
+    position: relative;
+    aspect-ratio: 390 / 844;
+  }
+
+  .slot figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--h-night);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .slot figcaption span:last-child {
+    opacity: 0.82;
+  }
+
+  /* ---------- l'elenco: le lll si scrivono al passaggio ---------- */
+  .hl-step .pen {
+    width: 0;
+    height: 18px;
+    overflow: visible;
+    flex: none;
+    transition: width 0.45s var(--expo);
+  }
+
+  .hl-step .pen path {
+    stroke: var(--h-blue);
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.6s var(--expo);
+  }
+
+  .hl-step:hover .pen,
+  .hl-step:focus-within .pen {
+    width: 46px;
+  }
+
+  .hl-step:hover .pen path {
+    stroke-dashoffset: 0;
+  }
+
+  /* ---------- la scena: due persone e il cavo (slot 1280x738) ---------- */
+  .scene {
+    position: relative;
+    aspect-ratio: 1280 / 738;
+    background: var(--h-crema);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .scene svg.cord {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .scene .who {
+    position: absolute;
+    bottom: 0;
+    width: 37%;
+  }
+
+  .scene .who.l {
+    left: 4%;
+  }
+
+  .scene .who.r {
+    right: 4%;
+  }
+
+  .scene .who.r .ch {
+    transform: scaleX(-1);
+  }
+
+  .scene .who figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% - 8px);
+    text-align: center;
+    color: var(--h-night);
+    opacity: 0.8;
+  }
+
+  .scene .ch {
+    display: block;
+    width: 100%;
+  }
+
+  .scene .ch svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .scene .eun {
+    position: absolute;
+    left: 5%;
+    top: 7%;
+    width: 30%;
+    color: var(--h-red);
+    transform-origin: left center;
+  }
+
+  .scene .eun .tag {
+    position: absolute;
+    left: -2%;
+    top: -14%;
+    z-index: 1;
+    background: var(--h-blue);
+    color: #fff;
+    border-radius: 50%;
+    width: 22%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    font: 700 clamp(10px, 1.5vw, 20px) / 1 'Hanken Grotesk', sans-serif;
+    transform: rotate(-14deg);
+    opacity: 0;
+  }
+
+  .scene .eun .lg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    transform: rotate(6deg);
+    transform-origin: 0 50%;
+  }
+
+  .scene .say {
+    position: absolute;
+    left: 50%;
+    bottom: 7%;
+    transform: translateX(-50%);
+    background: var(--h-red);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 30px;
+    font: 700 clamp(15px, 1.5vw, 20px) / 1 'Hanken Grotesk', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgb(19 42 107 / 0.12);
+    transition: transform 0.25s var(--expo);
+  }
+
+  .scene .say:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  .scene .say:active {
+    transform: translateX(-50%) scale(0.96);
+  }
+
+  .scene .say:focus-visible {
+    outline: 2px solid var(--h-night);
+    outline-offset: 3px;
+  }
+
+  .scene .hint {
+    position: absolute;
+    right: 2%;
+    top: 4%;
+    color: var(--h-night);
+    opacity: 0.7;
+  }
+
+  /* ---------- icona, palette, social e store ---------- */
+  .four {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .four > * {
+    aspect-ratio: 411 / 540;
+  }
+
+  .icn {
+    position: relative;
+    overflow: hidden;
+    background: var(--h-sky);
+    user-select: none;
+  }
+
+  .appicon {
+    position: absolute;
+    left: 24%;
+    top: 7%;
+    width: 52%;
+    aspect-ratio: 230 / 209;
+    background: #fff;
+    border-radius: 20% / 22%;
+    box-shadow: 0 24px 40px -18px rgb(19 42 107 / 0.45);
+    cursor: pointer;
+  }
+
+  .appicon:focus-visible {
+    outline: 2px solid var(--h-night);
+    outline-offset: 3px;
+  }
+
+  .appicon .in {
+    position: absolute;
+    left: 10.4%;
+    top: 6.7%;
+    right: 10.4%;
+    bottom: 7.2%;
+    background: var(--h-crema);
+    border-radius: 17% / 18%;
+    overflow: hidden;
+  }
+
+  .appicon .in svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .icn .who {
+    position: absolute;
+    left: -6%;
+    top: 43%;
+    width: 112%;
+  }
+
+  .icn .who .ch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pal {
+    background: var(--h-paper);
+    padding: 13% 6% 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .pal button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 0;
+    border-radius: 6px;
+    height: 42px;
+    padding: 0 14px;
+    font: 600 14px 'Hanken Grotesk', sans-serif;
+    cursor: pointer;
+    transition: transform 0.35s var(--expo);
+  }
+
+  .pal button:hover {
+    transform: translateX(6px);
+  }
+
+  .pal button:focus-visible {
+    outline: 2px solid var(--h-night);
+    outline-offset: 2px;
+  }
+
+  .pal button em {
+    font-style: normal;
+    font-weight: 500;
+    opacity: 0.8;
+    font-size: 13px;
+  }
+
+  .pal .type {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-top: 10px;
+    color: var(--h-night);
+  }
+
+  .pal .type b {
+    font: 700 38px/1 'Hanken Grotesk', sans-serif;
+  }
+
+  .pal .type span {
+    font: 500 13px/1.4 'Hanken Grotesk', sans-serif;
+  }
+
+  /* ---------- personaggi ---------- */
+  .quad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .quad .pp {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  .quad .pp .ch {
+    position: absolute;
+    inset: 0;
+  }
+
+  .quad .pp .ch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .people .hov {
+    color: var(--h-blue);
+  }
+
+  @media (hover: none) {
+    .people .hov {
+      display: none;
+    }
+  }
+
+  /* ================= APP HELLLO (misure native 390x844 dal Figma brand, scalate) ================= */
+  .phone {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 390px;
+    height: 844px;
+    margin: -422px 0 0 -195px;
+    transform: scale(var(--s, 0.74));
+    border-radius: 48px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 46px 70px -34px rgb(19 42 107 / 0.5), 0 2px 10px rgb(19 42 107 / 0.06);
+    font: 500 16px/22px 'Hanken Grotesk', system-ui, sans-serif;
+    color: var(--h-night);
+    -webkit-tap-highlight-color: transparent;
+    isolation: isolate;
+    text-align: left;
+    letter-spacing: 0;
+
+    button {
+      font-family: 'Hanken Grotesk', system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    .i {
+      display: block;
+      flex: none;
+    }
+
+    .lll {
+      font-family: Pacifico, cursive;
+      font-weight: 400;
+    }
+
+    /* apertura dell'app */
+    .spl {
+      position: absolute;
+      inset: 0;
+      background: var(--h-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 24px 30px;
+      text-align: center;
+    }
+
+    .spl-lg {
+      display: block;
+      width: 300px;
+      height: 132px;
+      margin-top: 232px;
+      flex: none;
+    }
+
+    .spl-lg svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .spl-t {
+      margin-top: 22px;
+      font: 500 30px/36px 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.01em;
+      color: var(--h-night);
+    }
+
+    .spl-b {
+      margin-top: auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .spl-b .cta {
+      width: 100%;
+    }
+
+    .spl-b .cta.blue {
+      background: var(--h-blue);
+    }
+
+    .spl-s {
+      margin-top: 16px;
+      font: 400 15px/20px 'Hanken Grotesk', sans-serif;
+      color: var(--h-night);
+    }
+
+    .spl-s button {
+      font: 500 15px/20px 'Hanken Grotesk', sans-serif;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: var(--h-night);
+    }
+
+    .scr {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px 20px;
+      background: #fff;
+    }
+
+    .scr > .top {
+      height: 49px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .scr > .top .lg {
+      display: block;
+      width: 84px;
+      height: 32px;
+    }
+
+    .scr > .top .acts {
+      display: flex;
+      gap: 16px;
+    }
+
+    .ib {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: var(--h-night);
+    }
+
+    .ib .i {
+      width: 24px;
+      height: 24px;
+    }
+
+    .ib .dot,
+    .tab .dot {
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--h-red);
+      box-shadow: 0 0 0 2px #fff;
+      transform: scale(0);
+      transition: transform 0.4s var(--back);
+    }
+
+    .ib.has .dot,
+    .tab.has .dot {
+      transform: scale(1);
+    }
+
+    .views {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(18px);
+      transition: opacity 0.3s, transform 0.45s var(--expo), visibility 0s 0.3s;
+    }
+
+    .view.on {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.3s, transform 0.45s var(--expo), visibility 0s;
+    }
+
+    .tabs {
+      position: relative;
+      height: 60px;
+      flex: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    .tabs .pillbg {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      width: 64px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--h-sky);
+      transition: transform 0.45s var(--expo);
+    }
+
+    .tab {
+      position: relative;
+      width: 64px;
+      height: 44px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--h-night);
+    }
+
+    .tab .i {
+      width: 24px;
+      height: 24px;
+      position: relative;
+    }
+
+    .tab .dot {
+      top: 6px;
+      right: 16px;
+    }
+
+    /* mazzo */
+    .deck {
+      position: relative;
+      height: 601px;
+      flex: none;
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background: var(--h-blue);
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+      transform-origin: 50% 120%;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.45s var(--expo);
+    }
+
+    .card.drag {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    .card.back {
+      transform: translateY(-8px) scale(0.95);
+      transition: transform 0.45s var(--expo);
+    }
+
+    .card .ph {
+      position: relative;
+      height: 369px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .sl {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s, visibility 0s 0.28s;
+    }
+
+    .sl.on {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.28s, visibility 0s;
+    }
+
+    .sl-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .sl-ch {
+      background: var(--h-crema);
+    }
+
+    .sl-ch .ch,
+    .av .ch {
+      position: absolute;
+    }
+
+    .ch svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .sl-q {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 14px;
+      padding: 24px 24px 64px;
+    }
+
+    .sl-q small {
+      font: 500 13px/16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .sl-q p {
+      font: 500 30px/36px 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .bg-red {
+      background: var(--h-red);
+      color: var(--h-crema);
+    }
+
+    .bg-red small {
+      color: var(--h-sky);
+    }
+
+    .bg-sky {
+      background: var(--h-sky);
+      color: var(--h-night);
+    }
+
+    .bg-crema {
+      background: var(--h-crema);
+      color: var(--h-night);
+    }
+
+    .sl-proj {
+      background: var(--h-sky);
+    }
+
+    .sg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sl-proj .pj {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 60px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sl-proj .pj small {
+      font: 500 13px/16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .sl-proj .pj b {
+      font: 500 18px/24px 'Hanken Grotesk', sans-serif;
+    }
+
+    .bars {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 14px;
+      display: flex;
+      gap: 4px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .bars i {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: rgb(19 42 107 / 0.3);
+      transition: background 0.25s;
+    }
+
+    .bars i.on {
+      background: var(--h-night);
+    }
+
+    .avail {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--h-red);
+      color: #fff;
+      font: 500 14px/18px 'Hanken Grotesk', sans-serif;
+      pointer-events: none;
+    }
+
+    .avail::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 44px;
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      font: 700 30px/34px 'Hanken Grotesk', sans-serif;
+      padding: 9px 22px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stamp.yes {
+      left: 20px;
+      background: var(--h-red);
+      color: #fff;
+      transform: rotate(-12deg);
+      box-shadow: 0 0 0 4px #fff;
+    }
+
+    .stamp.yes .lll {
+      font-size: 28px;
+    }
+
+    .stamp.no {
+      right: 20px;
+      background: #fff;
+      color: var(--h-night);
+      box-shadow: inset 0 0 0 2px var(--h-night);
+      transform: rotate(12deg);
+    }
+
+    .inf {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--h-crema);
+    }
+
+    .nm {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      font: 400 40px/44px 'Hanken Grotesk', sans-serif;
+      white-space: nowrap;
+    }
+
+    .nm b {
+      font-weight: 700;
+    }
+
+    .nm.long {
+      font-size: 32px;
+    }
+
+    .nm .ver {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nm .open {
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--h-crema);
+      display: grid;
+      place-items: center;
+      color: var(--h-night);
+      transition: transform 0.3s var(--expo);
+    }
+
+    .nm .open .i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nm .open:active {
+      transform: scale(0.92);
+    }
+
+    .rl {
+      font: 500 16px/22px 'Hanken Grotesk', sans-serif;
+      color: var(--h-sky);
+    }
+
+    .tg {
+      font: 500 26px/32px 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .tg em {
+      font: 400 1em/32px Pacifico, cursive;
+      color: var(--h-sky);
+    }
+
+    .pl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font: 400 16px/22px 'Hanken Grotesk', sans-serif;
+    }
+
+    .pl .i {
+      width: 18px;
+      height: 18px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      height: 34px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--h-sky);
+      color: var(--h-night);
+      font: 500 14px/18px 'Hanken Grotesk', sans-serif;
+      white-space: nowrap;
+    }
+
+    .deck-end {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background: var(--h-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 30px;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .deck-end.on {
+      opacity: 1;
+    }
+
+    .deck-end .lgm {
+      width: 120px;
+      height: auto;
+    }
+
+    .deck-end b {
+      font: 700 26px/30px 'Hanken Grotesk', sans-serif;
+    }
+
+    .deck-end p {
+      font: 400 16px/22px 'Hanken Grotesk', sans-serif;
+    }
+
+    .deck-end button {
+      margin-top: 10px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--h-sky);
+      font: 500 16px 'Hanken Grotesk', sans-serif;
+      color: var(--h-night);
+    }
+
+    .acts-row {
+      height: 64px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .b-pass,
+    .b-save {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px var(--h-night);
+      display: grid;
+      place-items: center;
+      color: var(--h-night);
+      transition: transform 0.3s var(--back), background 0.2s;
+    }
+
+    .b-pass .i,
+    .b-save .i {
+      width: 24px;
+      height: 24px;
+    }
+
+    .b-hello {
+      width: 164px;
+      height: 64px;
+      border-radius: 999px;
+      background: var(--h-red);
+      color: #fff;
+      font: 700 28px/32px 'Hanken Grotesk', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s var(--back);
+    }
+
+    .b-hello .lll {
+      font-size: 26px;
+      line-height: 32px;
+      display: inline-block;
+    }
+
+    .b-pass:active,
+    .b-save:active,
+    .b-hello:active {
+      transform: scale(0.92);
+    }
+
+    .b-save.on {
+      background: var(--h-sky);
+    }
+
+    /* foglio profilo */
+    .sheet-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .sheet-wrap.on {
+      pointer-events: auto;
+    }
+
+    .pfs {
+      position: absolute;
+      inset: 0;
+      background: var(--h-blue);
+      transform: translateY(102%);
+      visibility: hidden;
+      transition: transform 0.55s var(--expo), visibility 0s 0.55s;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+    }
+
+    .pfs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sheet-wrap.on .pfs {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.55s var(--expo);
+    }
+
+    .pfs.static {
+      transform: none;
+      visibility: visible;
+      transition: none;
+      overscroll-behavior: auto;
+    }
+
+    .pfs.static:focus-visible {
+      outline: none;
+    }
+
+    .pf {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 16px 24px;
+    }
+
+    .pf-h {
+      height: 52px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 4px;
+      color: var(--h-crema);
+    }
+
+    .pf-n {
+      font: 400 28px/32px 'Hanken Grotesk', sans-serif;
+      white-space: nowrap;
+    }
+
+    .pf-n b {
+      font-weight: 700;
+    }
+
+    .pf-h .ver {
+      width: 22px;
+      height: 22px;
+    }
+
+    .pf-x {
+      margin-left: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--h-red);
+      display: grid;
+      place-items: center;
+      color: var(--h-crema);
+    }
+
+    .pf-x .i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .pq {
+      border-radius: 15px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pq small {
+      font: 500 13px/16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .pq p {
+      font: 500 26px/32px 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .pq p em {
+      font: 400 26px/32px Pacifico, cursive;
+    }
+
+    .pq.lead b {
+      font: 700 28px/32px 'Hanken Grotesk', sans-serif;
+    }
+
+    .pq.bg-red p {
+      color: var(--h-crema);
+    }
+
+    .pq.bg-red small {
+      color: var(--h-sky);
+    }
+
+    .pq.alt small {
+      color: var(--h-crema);
+    }
+
+    .pq.alt p {
+      color: #fff;
+    }
+
+    .pw {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--h-night);
+    }
+
+    .pw > small {
+      font: 500 13px/16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .pw .r {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--h-night);
+    }
+
+    .pw .r:last-child {
+      border-bottom: 0;
+    }
+
+    .pw .r .i {
+      width: 24px;
+      height: 24px;
+    }
+
+    .pw .r small {
+      display: block;
+      font: 500 13px/16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .pw .r span {
+      display: block;
+      font: 500 16px/22px 'Hanken Grotesk', sans-serif;
+      margin-top: 2px;
+    }
+
+    .pw .pchips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pw .pimg {
+      position: relative;
+      height: 200px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--h-sky);
+      margin: 8px 0;
+    }
+
+    .pw > b {
+      font: 500 16px/22px 'Hanken Grotesk', sans-serif;
+      margin-top: 4px;
+    }
+
+    .pw > span {
+      font: 400 16px/22px 'Hanken Grotesk', sans-serif;
+      margin-top: 8px;
+    }
+
+    /* manifesto del progetto di Luca */
+    .poster {
+      position: absolute;
+      inset: 0;
+      background: var(--h-night);
+      color: var(--h-crema);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .poster i {
+      position: absolute;
+      right: -36px;
+      top: -44px;
+      width: 178px;
+      height: 178px;
+      border-radius: 50%;
+      background: var(--h-red);
+    }
+
+    .poster b {
+      position: relative;
+      font: 500 40px/36px 'Bricolage Grotesque', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .poster small {
+      position: relative;
+      margin-top: 10px;
+      font: 500 12px/16px 'Hanken Grotesk', sans-serif;
+      color: var(--h-sky);
+    }
+
+    .pf-a {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-top: 8px;
+    }
+
+    .pf-a .b-pass,
+    .pf-a .b-save {
+      box-shadow: none;
+    }
+
+    .pf-a .b-hello {
+      flex: 1;
+      height: 58px;
+      font-size: 22px;
+    }
+
+    .pf-a .b-hello .lll {
+      font-size: 24px;
+    }
+
+    /* avvisi e fogli dentro il telefono */
+    .ptoast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 70px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 26px;
+      background: var(--h-night);
+      color: #fff;
+      font: 500 15px/20px 'Hanken Grotesk', sans-serif;
+      box-shadow: 0 14px 30px -12px rgb(19 42 107 / 0.6);
+      transform: translateY(-140%);
+      opacity: 0;
+      transition: transform 0.5s var(--expo), opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .ptoast.on {
+      transform: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ptoast.red {
+      background: var(--h-red);
+    }
+
+    .ptoast span {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ptoast .lll {
+      font-size: 18px;
+    }
+
+    .ptoast button {
+      margin-left: auto;
+      flex: none;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--h-night);
+      font: 500 14px/32px 'Hanken Grotesk', sans-serif;
+    }
+
+    .dim {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgb(19 42 107 / 0.38);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+
+    .dim.on {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bs {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 41;
+      background: #fff;
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(105%);
+      visibility: hidden;
+      transition: transform 0.5s var(--expo), visibility 0s 0.5s;
+    }
+
+    .bs.on {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.5s var(--expo);
+    }
+
+    .bs .grab {
+      width: 44px;
+      height: 5px;
+      border-radius: 3px;
+      background: rgb(19 42 107 / 0.2);
+      align-self: center;
+    }
+
+    .bs h4 {
+      font: 700 24px/28px 'Hanken Grotesk', sans-serif;
+    }
+
+    .bs p {
+      font: 400 15px/20px 'Hanken Grotesk', sans-serif;
+      margin-top: -8px;
+    }
+
+    .bs .grp {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bs .grp > small {
+      font: 500 13px/16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .bs .opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px var(--h-night);
+      font: 500 15px/40px 'Hanken Grotesk', sans-serif;
+      color: var(--h-night);
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .opt.on {
+      background: var(--h-blue);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .opt .d {
+      font-weight: 700;
+    }
+
+    .cta {
+      height: 56px;
+      border-radius: 999px;
+      background: var(--h-red);
+      color: #fff;
+      font: 500 16px/22px 'Hanken Grotesk', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.3s var(--back);
+    }
+
+    .cta .i {
+      width: 22px;
+      height: 22px;
+    }
+
+    .cta:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .cta:not(:disabled):active {
+      transform: scale(0.97);
+    }
+
+    /* liste: salvati, chat, profilo azienda */
+    .lst-h {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 6px 4px 0;
+    }
+
+    .lst-h b {
+      font: 700 28px/32px 'Hanken Grotesk', sans-serif;
+    }
+
+    .lst-h span {
+      font: 500 14px 'Hanken Grotesk', sans-serif;
+      opacity: 0.7;
+    }
+
+    .lst {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .it {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 22px;
+      background: var(--h-paper);
+      text-align: left;
+      width: 100%;
+      transition: transform 0.3s var(--expo);
+    }
+
+    .it:active {
+      transform: scale(0.98);
+    }
+
+    .it .tx {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .it .tx b {
+      display: block;
+      font: 700 17px/22px 'Hanken Grotesk', sans-serif;
+    }
+
+    .it .tx small {
+      display: block;
+      font: 400 14px/19px 'Hanken Grotesk', sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.85;
+    }
+
+    .it .go {
+      flex: none;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--h-red);
+      color: #fff;
+      font: 700 15px/34px 'Hanken Grotesk', sans-serif;
+    }
+
+    .it .go .lll {
+      font-size: 15px;
+    }
+
+    .it .tm {
+      flex: none;
+      font: 500 12px 'Hanken Grotesk', sans-serif;
+      opacity: 0.6;
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    .it .un {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--h-red);
+      flex: none;
+      align-self: center;
+    }
+
+    .empty {
+      margin: auto;
+      text-align: center;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty b {
+      font: 700 20px/24px 'Hanken Grotesk', sans-serif;
+    }
+
+    .empty p {
+      font: 400 15px/20px 'Hanken Grotesk', sans-serif;
+      opacity: 0.85;
+    }
+
+    .empty .lgm {
+      width: 96px;
+      height: auto;
+      opacity: 0.95;
+    }
+
+    .empty .i {
+      width: 30px;
+      height: 30px;
+    }
+
+    .av {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex: none;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--h-crema);
+      display: grid;
+      place-items: center;
+    }
+
+    .av img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .av.co {
+      background: var(--h-blue);
+      color: #fff;
+      font: 500 16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .av.in {
+      background: var(--h-sky);
+      color: var(--h-night);
+      font: 500 16px 'Hanken Grotesk', sans-serif;
+    }
+
+    .av.sm {
+      width: 40px;
+      height: 40px;
+    }
+
+    .me {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .me-h {
+      border-radius: 28px;
+      background: var(--h-blue);
+      color: #fff;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .me-h .av {
+      width: 64px;
+      height: 64px;
+      background: #fff;
+      color: var(--h-blue);
+      font: 500 20px 'Hanken Grotesk', sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .me-h b {
+      font: 700 28px/32px 'Hanken Grotesk', sans-serif;
+    }
+
+    .me-h small {
+      font: 500 14px/18px 'Hanken Grotesk', sans-serif;
+      color: var(--h-crema);
+    }
+
+    .me .pq {
+      border-radius: 22px;
+    }
+
+    .me .pw {
+      border-radius: 22px;
+      background: var(--h-paper);
+    }
+
+    /* chat */
+    .chat {
+      position: absolute;
+      inset: 0;
+      z-index: 16;
+      background: var(--h-paper);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 0.5s var(--expo), visibility 0s 0.5s;
+    }
+
+    .chat.on {
+      transform: none;
+      visibility: visible;
+      transition: transform 0.5s var(--expo);
+    }
+
+    .chat .hd {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 16px 12px;
+      background: #fff;
+      box-shadow: 0 1px 0 rgb(19 42 107 / 0.08);
+    }
+
+    .chat .bk {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px var(--h-night);
+      display: grid;
+      place-items: center;
+    }
+
+    .chat .bk .i {
+      width: 20px;
+      height: 20px;
+      transform: rotate(90deg);
+    }
+
+    .chat .hd .tx {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat .hd b {
+      display: block;
+      font: 700 17px/22px 'Hanken Grotesk', sans-serif;
+    }
+
+    .chat .hd small {
+      display: block;
+      font: 400 13px/17px 'Hanken Grotesk', sans-serif;
+      opacity: 0.8;
+    }
+
+    .chat .cal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--h-red);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .chat .cal .i {
+      width: 22px;
+      height: 22px;
+    }
+
+    .chat .ms {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+
+    .chat .ms::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sys {
+      align-self: center;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font: 500 13px/18px 'Hanken Grotesk', sans-serif;
+      color: var(--h-red);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      margin: 4px 0 8px;
+    }
+
+    .sys .lll {
+      font-size: 15px;
+    }
+
+    .bb {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 20px 20px 20px 6px;
+      background: #fff;
+      font: 400 16px/22px 'Hanken Grotesk', sans-serif;
+      align-self: flex-start;
+      animation: hl-bb-in 0.4s var(--expo) both;
+    }
+
+    .bb.mine {
+      align-self: flex-end;
+      background: var(--h-blue);
+      color: #fff;
+      border-radius: 20px 20px 6px 20px;
+    }
+
+    .bb.typ {
+      display: flex;
+      gap: 4px;
+      padding: 14px 16px;
+    }
+
+    .bb.typ i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--h-night);
+      opacity: 0.4;
+      animation: hl-typ 1s infinite;
+    }
+
+    .bb.typ i:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .bb.typ i:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .meet {
+      align-self: stretch;
+      margin: 6px 0;
+      border-radius: 22px;
+      background: var(--h-night);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      animation: hl-bb-in 0.5s var(--expo) both;
+    }
+
+    .meet .mi {
+      width: 48px;
+      height: 48px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--h-red);
+      display: grid;
+      place-items: center;
+    }
+
+    .meet .mi .i {
+      width: 24px;
+      height: 24px;
+    }
+
+    .meet b {
+      display: block;
+      font: 700 16px/22px 'Hanken Grotesk', sans-serif;
+    }
+
+    .meet span {
+      display: block;
+      font: 400 15px/20px 'Hanken Grotesk', sans-serif;
+      color: var(--h-crema);
+    }
+
+    .chat .ice2 {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 16px 10px;
+      scrollbar-width: none;
+      flex: none;
+    }
+
+    .chat .ice2::-webkit-scrollbar {
+      display: none;
+    }
+
+    .qc {
+      flex: none;
+      height: 34px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--h-blue);
+      color: #fff;
+      font: 500 14px/18px 'Hanken Grotesk', sans-serif;
+      white-space: nowrap;
+      transition: transform 0.25s var(--back), opacity 0.25s;
+    }
+
+    .qc:active {
+      transform: scale(0.94);
+    }
+
+    .msg {
+      height: 52px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 18px;
+      border-radius: 999px;
+      background: var(--h-sky);
+      margin: 0 16px 20px;
+    }
+
+    .msg input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 0;
+      background: none;
+      font: 400 16px/22px 'Hanken Grotesk', sans-serif;
+      color: var(--h-night);
+      outline: none;
+    }
+
+    .msg input::placeholder {
+      color: var(--h-night);
+      opacity: 1;
+    }
+
+    .msg .snd {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--h-blue);
+      display: grid;
+      place-items: center;
+      color: var(--h-crema);
+      transition: transform 0.3s var(--back);
+    }
+
+    .msg .snd .i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .msg .snd:active {
+      transform: scale(0.9);
+    }
+  }
+}
+
+@keyframes hl-typ {
+  0%,
+  60%,
+  100% {
+    transform: none;
+    opacity: 0.35;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes hl-bb-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helllo .phone .view,
+  .helllo .phone .card.back,
+  .helllo .phone .pfs,
+  .helllo .phone .chat,
+  .helllo .phone .bs,
+  .helllo .phone .ptoast {
+    transition: none !important;
+  }
+}
+
+/* Sotto lg: i telefoni si scorrono di lato, la scena si alza, le griglie
+   vanno su due colonne (una sola sotto sm) */
+@media (width < 64rem) {
+  .helllo .band {
+    padding: 28px 0 8px;
+  }
+
+  .helllo .row4 {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 0 24px 24px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .helllo .row4::-webkit-scrollbar {
+    display: none;
+  }
+
+  .helllo .slot {
+    flex: 0 0 74%;
+    scroll-snap-align: center;
+  }
+
+  .helllo .scene {
+    aspect-ratio: 4 / 5;
+  }
+
+  .helllo .scene .who {
+    width: 50%;
+  }
+
+  .helllo .scene .who.l {
+    left: -2%;
+  }
+
+  .helllo .scene .who.r {
+    right: -2%;
+  }
+
+  .helllo .scene .eun {
+    width: 56%;
+    left: 22%;
+    top: 9%;
+  }
+
+  .helllo .scene .hint {
+    display: none;
+  }
+
+  .helllo .scene .say {
+    bottom: auto;
+    top: 44%;
+  }
+
+  .helllo .four,
+  .helllo .quad {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width < 40rem) {
+  .helllo .four {
+    grid-template-columns: 1fr;
+  }
+
+  .helllo .four > * {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

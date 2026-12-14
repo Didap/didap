@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import DidapButton from '~/components/DidapButton.vue'
+import HellloStory from '~/components/HellloStory.vue'
 import ListItem from '~/components/ListItem.vue'
 import MediaSlot from '~/components/MediaSlot.vue'
 import RichText from '~/components/RichText.vue'
@@ -45,6 +46,10 @@ useIntersectionObserver(
   { rootMargin: () => `-${lg.value ? 97 : 72}px 0px 0px 0px` },
 )
 onBeforeUnmount(() => { heroPassed.value = false })
+
+// Helllo ha la sua scheda, interattiva (HellloStory): sostituisce i blocchi
+// fra la testata e la chiusura
+const helllo = computed(() => slug.value === 'helllo')
 
 const hasStory = computed(
   () =>
@@ -129,7 +134,7 @@ useSeoMeta({
     <!-- Immagini · due affiancate -->
     <section
       data-preview-section="prodotto"
-      v-if="project.media?.pair?.length"
+      v-if="project.media?.pair?.length && !helllo"
       class="page-x"
     >
       <div class="
@@ -145,7 +150,12 @@ useSeoMeta({
       </div>
     </section>
 
-    <template v-if="hasStory">
+    <HellloStory
+      v-if="helllo"
+      :project="project"
+    />
+
+    <template v-else-if="hasStory">
       <!-- Testo · Il prodotto -->
       <section
         data-preview-section="prodotto"

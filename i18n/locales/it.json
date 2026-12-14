@@ -206,5 +206,55 @@
     "file": "PDF, 400 KB, 16 slide.",
     "slide_label": "Slide {n} di {total}",
     "seo_description": "Le slide del kick-off del Safe Mobility Hack di Didap: la sfida, la consegna, i criteri di valutazione e il programma."
+  },
+  "helllo": {
+    "screens": {
+      "label": "Le schermate",
+      "note": "Non sono immagini: dentro i telefoni puoi scorrere, toccare e trascinare.",
+      "swipe": "Scorri di lato per le altre.",
+      "open": {
+        "label": "1 · Apertura",
+        "text": "Il logo si scrive. Toccalo per rivederlo."
+      },
+      "discover": {
+        "label": "2 · Scopri",
+        "text": "Trascina la scheda: a destra helllo, a sinistra passo."
+      },
+      "chat": {
+        "label": "3 · Match e chat",
+        "text": "Apri una chat e scrivi: ti rispondono."
+      },
+      "profile": {
+        "label": "4 · Profilo",
+        "text": "Scorri il profilo dentro il telefono."
+      }
+    },
+    "brand": {
+      "label": "Brand identity",
+      "seeker": "Chi cerca lavoro",
+      "company": "Azienda",
+      "tag": "È un",
+      "say": "helllo!",
+      "again": "Di nuovo",
+      "before": "Prima del match",
+      "after": "È un helllo!",
+      "caption": "Due persone e un cavo con tre occhielli. Quando tutti e due dicono helllo, il cavo diventa le tre l.",
+      "icon": "Icona dell’app con le tre l rosse e il ritratto disegnato",
+      "icon_replay": "Riscrivi le lll dell’icona",
+      "palette": "Palette e tipografia di Helllo",
+      "copied": "Copiato {hex}",
+      "red": "Rosso",
+      "blue": "Blu",
+      "sky": "Celeste",
+      "crema": "Crema",
+      "night": "Blu notte"
+    },
+    "people": {
+      "label": "Personaggi",
+      "seekers": "Chi cerca lavoro",
+      "recruiters": "Recruiter",
+      "text": "Ogni personaggio è una sola linea, blu o rossa, a spessore costante e con i terminali arrotondati. I contorni restano aperti: le linee si fermano prima di toccarsi. Volti minimi, con occhi ad arco, naso a J e orecchio a C, e capelli fatti di riccioli che riprendono le lll del logo. Dietro c’è un quadrato crema sfalsato, sempre nello stesso verso, e il busto ne esce.",
+      "hover": "Passa il mouse: ti guardano."
+    }
   }
 }

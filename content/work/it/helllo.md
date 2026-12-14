@@ -3,6 +3,7 @@ title: Helllo
 summary: L’app di lavoro in cui ci si sceglie a vicenda. Chi cerca lavoro scorre le offerte, l’azienda scorre le persone, e se tutti e due dicono Helllo la chat si apre subito.
 role: Lavoro e recruiting
 cover: /covers/helllo-illustrazione.webp
+logo: /covers/helllo-wordmark.svg
 tags:
   - app
   - branding
@@ -19,10 +20,10 @@ hero:
   srcMobile: /covers/helllo-hero-mobile.mp4
   posterMobile: /covers/helllo-hero-mobile-poster.webp
   alt: "Due persone alzano il telefono e le tre l rosse del marchio si scrivono in un solo tratto da un telefono all’altro, come il filo di un vecchio telefono: i due aprono gli occhi e compare la scritta È un helllo!"
-intro: "Helllo mette in contatto chi cerca lavoro e le aziende che assumono. Se tutti e due dicono Helllo è un match, e la chat si apre con le domande rompighiaccio già pronte."
+intro: "Helllo mette in contatto chi cerca lavoro e le aziende che assumono. Chi cerca lavoro scorre le offerte, l’azienda scorre le persone: se tutti e due dicono Helllo, è un match e la chat si apre subito, con le domande rompighiaccio già pronte. Niente candidature nel vuoto, niente «le faremo sapere». È pensata per chi cerca la prima occasione, anche senza esperienza, e per le aziende che vogliono conoscere le persone prima dei documenti."
 challenge:
   title: Tre l, un solo filo.
-  body: "«Hello» non si poteva registrare, così la terza l è diventata l’idea: le lll in un solo tratto, come il filo di un vecchio telefono. Lo stesso segno fa da logo, da supergrafica e da animazione del match."
+  body: "Il nome doveva essere un saluto, ma «Hello» non si poteva registrare. La terza l ha risolto il marchio ed è diventata l’idea: le lll sono scritte in un unico tratto, come il cavo di un vecchio telefono che collega due persone. Lo stesso segno fa da logo, da supergrafica e da animazione: quando c’è un match, le lll si scrivono da un telefono all’altro. Diamo del tu a tutti, frasi brevi, una cosa per volta."
 features:
   title: Dal primo ciao al colloquio.
   items:
@@ -32,12 +33,8 @@ features:
       desc: Il match arriva solo quando vi siete scelti a vicenda.
     - name: Rompighiaccio
       desc: Domande pronte per iniziare a parlare senza imbarazzo.
-    - name: Niente CV perfetto
-      desc: Si parte da cosa sai fare e da cosa vuoi imparare.
-    - name: Profili verificati
-      desc: Le aziende sanno che sei tu, tu sai che l’azienda è vera.
-    - name: Per le aziende
-      desc: "Conosci le persone prima del curriculum e fissi il colloquio in chat."
+    - name: Colloquio dalla chat
+      desc: Si fissa in due tocchi, in videochiamata o in sede.
 model: "Per chi cerca la prima occasione, anche senza esperienza, e per le aziende che vogliono conoscere le persone prima dei documenti. Diamo del tu a tutti, una cosa per volta."
 next: fanta-rainbow
 media:

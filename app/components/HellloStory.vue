@@ -142,7 +142,7 @@ onBeforeUnmount(() => stop?.())
             "
           >
             <span class="
-              flex items-center gap-3 text-[17px]/[22px] font-semibold
+              flex items-center text-[17px]/[22px] font-semibold
               md:text-body
             ">
               <svg

@@ -97,7 +97,7 @@
     height: 18px;
     overflow: visible;
     flex: none;
-    transition: width 0.45s var(--expo);
+    transition: width 0.45s var(--expo), margin-right 0.45s var(--expo);
   }
 
   .hl-step .pen path {
@@ -113,6 +113,7 @@
   .hl-step:hover .pen,
   .hl-step:focus-within .pen {
     width: 46px;
+    margin-right: 12px;
   }
 
   .hl-step:hover .pen path {
@@ -2058,5 +2059,11 @@
     width: 100%;
     max-width: 420px;
     margin: 0 auto;
+  }
+
+  /* da sola in colonna la palette è alta quanto i suoi colori */
+  .helllo .four > .pal {
+    aspect-ratio: auto;
+    padding-block: 8%;
   }
 }

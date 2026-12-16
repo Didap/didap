@@ -1,90 +1,240 @@
 <!doctype html>
 <html lang="it">
-  <!-- Fanta Rainbow, sfondo della home da telefono, verticale a tutto schermo (1080x2340, 12 s
-       in loop): lo stesso giro d'asta di home/ (assets/asta.js e asta.css sono copie identiche),
-       la carta sopra il logo e i telefoni sotto. Si codifica a 720x1560. Zone del telefono
-       (object-fit cover, riferimento 390x844): barra in alto 0-5%, logo SVG del sito centrato a
-       x 50% e y 30% (riquadro y 22-38%, su nero), nuvoletta e Didi in basso da y 68%. -->
+  <!-- Fanta Rainbow, sfondo della home da telefono, verticale a tutto schermo (1080x2340, 10 s
+       in loop, codificato a 720x1560). Un solo momento dell'asta: il tasto tondo con l'anello
+       arcobaleno, che qui è anche il countdown. L'anello si svuota, a ogni rilancio (Buzz) il
+       tasto si preme, parte l'onda, l'offerta sale e il countdown riparte; all'ultimo rilancio
+       scende fino a zero, l'anello diventa verde (venduto) e si richiude nel marchio
+       (fanta-rainbow-wordmark.svg, il file del sito), a 50% x e 30% y, largo metà schermo. Il
+       sito quindi non ci mette sopra il suo logo. Tutto sta fra y 11% e 49%: sotto il 55% c'è
+       la nuvoletta di Didi, solo nero. Numeri e colori vengono dall'asta del sito (asta.js di
+       media/fanta-rainbow/home): offerte 1, 12, 18, 25, 32, countdown da 3 s, verde lime a
+       lotto chiuso. -->
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=2340" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
-    <link rel="stylesheet" href="assets/asta.css" />
     <style>
+      @font-face {
+        font-family: "Barlow Condensed";
+        font-style: italic;
+        font-weight: 800;
+        src: url("assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2");
+      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 2340px; overflow: hidden; background: #000; }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
-      #asta { --carta-w: 820px; --banda: 54px; --nome: 84px; --cifra: 130px; --anello: 160px; --riga: 44px; --raggi: 560px; }
-      /* Telefoni più alti che sul desktop (160x400 prima della scala), coi numeri e il tasto
-         più grandi; la pillola del countdown sta sopra il tasto */
-      .tel { top: -200px; height: 400px; }
-      .tel-testa { font-size: 15px; }
-      .tel-lotto { top: 52px; }
-      .tel-nome { font-size: 20px; }
-      .tel-cifra { top: 80px; font-size: 84px; }
-      .pillola { top: auto; bottom: 172px; height: 12px; }
-      .tasto { bottom: 22px; width: 130px; height: 130px; margin-left: -65px; }
-      .tasto-on { font-size: 48px; }
-      .tasto-on .moneta { width: 26px; height: 26px; }
-      .tasto-testa svg { width: 56px; height: 56px; }
-      .rosa { top: 64px; bottom: 30px; }
+      #scena { position: absolute; inset: 0; }
+      /* Il tasto: centro in (540, 702), anello largo 640 e spesso 44 */
+      #tasto {
+        position: absolute;
+        left: 220px;
+        top: 382px;
+        width: 640px;
+        height: 640px;
+        transform-origin: 50% 50%;
+        opacity: 0;
+      }
+      .strato { position: absolute; inset: 0; }
+      /* Il giro: mostra l'anello da ore 12 fino a --p, in senso orario */
+      .giro {
+        position: absolute;
+        inset: 0;
+        --p: 0deg;
+        -webkit-mask-image: conic-gradient(#000 calc(var(--p) - 0.4deg), transparent var(--p));
+        mask-image: conic-gradient(#000 calc(var(--p) - 0.4deg), transparent var(--p));
+      }
+      .arco {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        -webkit-mask-image: radial-gradient(closest-side, transparent calc(100% - 45px), #000 calc(100% - 44px), #000 calc(100% - 1px), transparent 100%);
+        mask-image: radial-gradient(closest-side, transparent calc(100% - 45px), #000 calc(100% - 44px), #000 calc(100% - 1px), transparent 100%);
+      }
+      /* L'arcobaleno del tasto dell'asta (asta.css, .tasto::before) */
+      .arcobaleno { background: conic-gradient(#ff3b3b, #ff9a1f, #ffe14d, #6edb7e, #2b8cff, #8b5cf6, #ff3b3b); }
+      .lime { background: #6edb7e; }
+      .pista { background: rgba(255, 255, 255, 0.1); }
+      .alone { filter: blur(38px); opacity: 0.55; }
+      .onda {
+        position: absolute;
+        left: 220px;
+        top: 382px;
+        width: 640px;
+        height: 640px;
+        border-radius: 50%;
+        border: 8px solid #6edb7e;
+        opacity: 0;
+      }
+      #onda-b { border-color: #2b8cff; }
+      #offerta {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-right: 22px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-style: italic;
+        font-weight: 800;
+        font-size: 320px;
+        line-height: 1;
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+        transform-origin: 50% 55%;
+      }
+      #cifra { display: block; }
+      /* Il marchio: largo 540 (metà schermo), centrato in (540, 702) */
+      #logo {
+        position: absolute;
+        left: 270px;
+        top: 439.5px;
+        width: 540px;
+        height: 525px;
+        opacity: 0;
+        transform-origin: 50% 50%;
+      }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="2340">
-      <div id="asta" class="clip" data-start="0" data-duration="12" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="2340">
+      <div id="scena" class="clip" data-start="0" data-duration="10" data-track-index="0" data-layout-allow-overflow data-layout-allow-overlap>
+        <div class="onda" id="onda-a"></div>
+        <div class="onda" id="onda-b"></div>
+        <div id="tasto">
+          <div class="strato alone" id="alone">
+            <div class="giro" id="giro-alone"><div class="arco arcobaleno"></div></div>
+            <div class="giro" id="giro-alone-lime"><div class="arco lime"></div></div>
+          </div>
+          <div class="arco pista"></div>
+          <div class="giro" id="giro"><div class="arco arcobaleno"></div></div>
+          <div class="giro" id="giro-lime"><div class="arco lime"></div></div>
+          <div id="offerta">
+            <span id="cifra">1</span>
+          </div>
+        </div>
+        <img id="logo" src="assets/fanta-rainbow-wordmark.svg" alt="" />
+      </div>
     </div>
     <script>
-      // Dove stanno le parti dell'asta, in px del fotogramma: la carta in alto (y 5-19%, x
-      // 12-88%), sopra il logo; i tre telefoni sotto il logo, uno per colonna (x 14-38%,
-      // 40-60%, 62-86%), da y 40% a y 66%. Sotto il 68% c'è la nuvoletta di Didi: solo nero.
-      // Rilanci e volo passano ai lati del logo (x sotto il 20% o sopra l'80%).
-      window.__astaConfig = {
-        forma: "largo",
-        carta: { x: 130, y: 120 },
-        telefoni: [
-          { x: 281, y: 1240, r: -2, s: 1.5 },
-          { x: 540, y: 1240, r: 0, s: 1.5 },
-          { x: 799, y: 1240, r: 2, s: 1.5 },
-        ],
-        gettone: (da) => (da[0] < 600 ? [[100, 1100], [100, 600]] : [[980, 1100], [980, 600]]),
-        volo: [[990, 560], [990, 1000]],
-        voloScala: 0.1,
-        martello: { x: 790, y: 265, s: 0.9 },
-      };
       (function () {
+        // I rilanci: quando (s) e a quanto. Il countdown riparte da 3 s a ogni rilancio
+        var RILANCI = [
+          { t: 1.5, v: 12 },
+          { t: 2.3, v: 18 },
+          { t: 3.0, v: 25 },
+          { t: 3.6, v: 32 },
+        ];
+        var TIMER = 3;
+        var DISEGNO = [0.15, 0.75]; // l'anello si disegna, poi parte il countdown
+        var VIA = DISEGNO[1];
+        var VENDUTO = RILANCI[RILANCI.length - 1].t + TIMER; // 6,6 s
+        var CHIUSURA = [7.3, 7.62]; // il tasto si richiude nel centro
+        var MARCHIO = [7.5, 8.15]; // il marchio esce dal centro
+        var USCITA = [9.35, 9.85]; // il marchio sparisce, si torna al nero del primo fotogramma
+        var DURATA = 10;
+        var ONDE = RILANCI.map(function (r) { return r.t; }).concat([VENDUTO, CHIUSURA[1]]);
+
+        var clamp = function (x, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x)); };
+        var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
+        var fuori = function (x) { return 1 - Math.pow(1 - x, 3); };
+        var dentro = function (x) { return x * x * x; };
+        var gobba = function (x) { return Math.sin(Math.PI * clamp(x)); };
+        var lerp = function (a, b, x) { return a + (b - a) * x; };
+        var rimbalzo = function (x) { var c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+        var $ = function (id) { return document.getElementById(id); };
+        var el = {
+          tasto: $("tasto"),
+          giro: [$("giro"), $("giro-alone")],
+          lime: [$("giro-lime"), $("giro-alone-lime")],
+          offerta: $("offerta"),
+          cifra: $("cifra"),
+          ondaA: $("onda-a"),
+          ondaB: $("onda-b"),
+          logo: $("logo"),
+        };
+
+        // Quanto resta del countdown (1 pieno, 0 scaduto), con il ritorno rapido al pieno a
+        // ogni rilancio
+        function resto(t) {
+          if (t < DISEGNO[0]) return 0;
+          if (t < VIA) return fuori(seg(t, DISEGNO[0], VIA));
+          if (t >= VENDUTO) return 0;
+          var partenza = VIA;
+          var prima = VIA;
+          RILANCI.forEach(function (r) {
+            if (r.t <= t) { prima = partenza; partenza = r.t; }
+          });
+          var ora = clamp(1 - (t - partenza) / TIMER);
+          if (partenza === VIA) return ora;
+          var lasciato = clamp(1 - (partenza - prima) / TIMER);
+          return lerp(lasciato, ora, fuori(seg(t, partenza, partenza + 0.22)));
+        }
+
+        function onda(nodo, t, ritardo) {
+          var ultimo = -1;
+          ONDE.forEach(function (o) { if (o + ritardo <= t) ultimo = o + ritardo; });
+          var x = ultimo < 0 ? 1 : seg(t, ultimo, ultimo + 0.55);
+          nodo.style.opacity = (x < 1 ? 0.75 * (1 - x) : 0).toFixed(4);
+          nodo.style.transform = "scale(" + (1 + 0.38 * fuori(x)).toFixed(4) + ")";
+        }
+
+        function render(t) {
+          // Il countdown arcobaleno e il verde del venduto
+          var p = resto(t);
+          var gradi = (360 * p).toFixed(2) + "deg";
+          el.giro.forEach(function (n) { n.style.setProperty("--p", gradi); });
+          var v = t >= VENDUTO ? fuori(seg(t, VENDUTO, VENDUTO + 0.28)) : 0;
+          var gradiV = (360 * v).toFixed(2) + "deg";
+          el.lime.forEach(function (n) { n.style.setProperty("--p", gradiV); });
+
+          // L'offerta: sale a ogni rilancio con un colpo, verde a lotto chiuso
+          var offerta = 1;
+          var colpo = 0;
+          var premi = 0;
+          RILANCI.forEach(function (r) {
+            if (r.t <= t) offerta = r.v;
+            colpo = Math.max(colpo, gobba(seg(t, r.t, r.t + 0.35)));
+            premi = Math.max(premi, gobba(seg(t, r.t - 0.22, r.t + 0.06)));
+          });
+          colpo = Math.max(colpo, gobba(seg(t, VENDUTO, VENDUTO + 0.4)));
+          var s = String(offerta);
+          if (el.cifra.textContent !== s) el.cifra.textContent = s;
+          el.cifra.style.color = t >= VENDUTO ? "#6edb7e" : "#ffffff";
+          el.offerta.style.transform = "scale(" + (1 + 0.14 * colpo).toFixed(4) + ")";
+
+          // Il tasto: entra, si preme a ogni Buzz, si richiude nel centro
+          var entra = fuori(seg(t, 0.1, 0.55));
+          var chiudi = dentro(seg(t, CHIUSURA[0], CHIUSURA[1]));
+          var scala = lerp(0.9, 1, entra) * (1 - 0.05 * premi) * (1 + 0.04 * gobba(seg(t, VENDUTO, VENDUTO + 0.4))) * (1 - chiudi);
+          el.tasto.style.transform = "scale(" + Math.max(scala, 0.001).toFixed(4) + ")";
+          el.tasto.style.opacity = (entra * (1 - seg(t, CHIUSURA[1] - 0.08, CHIUSURA[1]))).toFixed(4);
+
+          // Le onde del Buzz, verde e blu sfalsate come nella copertina
+          onda(el.ondaA, t, 0);
+          onda(el.ondaB, t, 0.14);
+
+          // Il marchio
+          var m = seg(t, MARCHIO[0], MARCHIO[1]);
+          var u = seg(t, USCITA[0], USCITA[1]);
+          var sm = t < MARCHIO[0] ? 0.5 : lerp(0.5, 1, rimbalzo(m)) * lerp(1, 1.015, seg(t, MARCHIO[1], USCITA[0])) * lerp(1, 0.97, fuori(u));
+          el.logo.style.transform = "scale(" + sm.toFixed(4) + ")";
+          el.logo.style.opacity = (seg(m, 0, 0.25) * (1 - fuori(u))).toFixed(4);
+        }
+
         var orologio = { t: 0 };
-        var stato = { disegna: null };
-        window.__asta = stato;
-        window.__hf = window.__hf || {};
-        window.__hf.buildReady = window.__hf.buildReady || {};
-        window.__hf.buildReady["asta"] = new Promise(function (resolve) {
-          stato.pronto = resolve;
-        });
-        stato.orologio = orologio;
         var tl = gsap.timeline({ paused: true });
         tl.to(orologio, {
-          t: 12,
-          duration: 12,
+          t: DURATA,
+          duration: DURATA,
           ease: "none",
-          onUpdate: function () {
-            if (stato.disegna) stato.disegna(orologio.t);
-          },
+          onUpdate: function () { render(orologio.t); },
         });
+        render(0);
         window.__timelines = window.__timelines || {};
         window.__timelines["main"] = tl;
       })();
-    </script>
-    <script type="module">
-      import { monta } from "./assets/asta.js";
-      const stato = window.__asta;
-      const asta = monta(document.getElementById("asta"), window.__astaConfig);
-      await document.fonts.ready;
-      asta.render(0);
-      asta.misura();
-      stato.disegna = asta.render;
-      stato.disegna(stato.orologio.t);
-      stato.pronto();
     </script>
   </body>
 </html>

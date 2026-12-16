@@ -1,42 +1,304 @@
 {
   "version": 1,
   "historyId": "7545916a-3c87-4102-b317-74ecbc75f6c7",
-  "currentRevision": null,
+  "currentRevision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
   "pendingChanges": false,
   "files": {
+    "assets/cruciverba-lab-wordmark.svg": {
+      "hash": "6f7b7827f7e4d7abfd2c2cbc5e60609b4a7a3f942239daf9368126316fab75e9",
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/6f/6f7b7827f7e4d7abfd2c2cbc5e60609b4a7a3f942239daf9368126316fab75e9"
+    },
     "assets/fonts/caprasimo-400.woff2": {
       "hash": "8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\7545916a-3c87-4102-b317-74ecbc75f6c7\\blobs\\8b\\8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/8b/8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a"
     },
     "assets/fonts/piazzolla-var-italic.woff2": {
       "hash": "df279da961fdf9b9a37b0e3dcdff5092b8d98df165f510443961e99949b793f4",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\7545916a-3c87-4102-b317-74ecbc75f6c7\\blobs\\df\\df279da961fdf9b9a37b0e3dcdff5092b8d98df165f510443961e99949b793f4"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/df/df279da961fdf9b9a37b0e3dcdff5092b8d98df165f510443961e99949b793f4"
     },
     "assets/fonts/piazzolla-var.woff2": {
       "hash": "d157ebfdf365841501586e0ba0dbd5677cbd7c6cce64ddaa849a8fb1384b8997",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\7545916a-3c87-4102-b317-74ecbc75f6c7\\blobs\\d1\\d157ebfdf365841501586e0ba0dbd5677cbd7c6cce64ddaa849a8fb1384b8997"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/d1/d157ebfdf365841501586e0ba0dbd5677cbd7c6cce64ddaa849a8fb1384b8997"
     },
     "hyperframes.json": {
       "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\7545916a-3c87-4102-b317-74ecbc75f6c7\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "30a2ee4882e2b7ee9a08bb5c1eebac6b6a1db68345330b3561c1429dfaaab604",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\7545916a-3c87-4102-b317-74ecbc75f6c7\\blobs\\30\\30a2ee4882e2b7ee9a08bb5c1eebac6b6a1db68345330b3561c1429dfaaab604"
+      "hash": "acf5ee53f72daf6ca5976da4b9178f27149d97663368d346f2ff7b067475c788",
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/ac/acf5ee53f72daf6ca5976da4b9178f27149d97663368d346f2ff7b067475c788"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "4c42d8d7-a230-45f8-9751-40b88f0afc4b": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797434812566,
+      "endedAt": 1797434812567,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/ac/aca20336668540ea2add26432c0c206d0b74896da310af65fdc5f0d60069bd1f",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/88/885d44b67e4774b842d02425b89b752d2cc1f49151d976431508039c44f3661d"
+        }
+      }
+    },
+    "e7b6d0b9-eb0c-45ee-b77e-8d0c9d8b771f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797434846226,
+      "endedAt": 1797434846227,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/88/885d44b67e4774b842d02425b89b752d2cc1f49151d976431508039c44f3661d",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/cc/ccce1528fd60bcbc73b8a90bf4bbb41d98016eda7cdace33072230d1baf95b91"
+        }
+      }
+    },
+    "7fd4b481-6f50-4699-80c7-a84913110bcb": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797434865944,
+      "endedAt": 1797434865944,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/cc/ccce1528fd60bcbc73b8a90bf4bbb41d98016eda7cdace33072230d1baf95b91",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/f0/f0ba14af2980aabd3bcec433ec9df7f65db2faa4d1e8abc2c203ce254d239f56"
+        }
+      }
+    },
+    "128b9803-1234-496b-bee7-e8a5fa5f8cbe": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797434895416,
+      "endedAt": 1797434895416,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/f0/f0ba14af2980aabd3bcec433ec9df7f65db2faa4d1e8abc2c203ce254d239f56",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/be/bee360111eae61c0b32e90b7a9f3f45f59f92f6ec00f14e2006e80c7d3a95043"
+        }
+      }
+    },
+    "13cdd3c8-b51e-47da-bef5-0b626a04ab1e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797435414003,
+      "endedAt": 1797435414004,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/be/bee360111eae61c0b32e90b7a9f3f45f59f92f6ec00f14e2006e80c7d3a95043",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/9d/9d2531dbfe00efc74251bd0618f72f46449cf3592238fed4ea03dd32f24729b4"
+        }
+      }
+    },
+    "b53aaf33-0603-4dca-9c3a-c613b24ff518": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797435428919,
+      "endedAt": 1797435428919,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/9d/9d2531dbfe00efc74251bd0618f72f46449cf3592238fed4ea03dd32f24729b4",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/80/80c606647a79db3e0703c967404e2857ccbe4d7d82e26b5c6db86937c2559383"
+        }
+      }
+    },
+    "280e6ec6-c7ee-4114-8c46-d1fea48941ec": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797435469136,
+      "endedAt": 1797435469136,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/80/80c606647a79db3e0703c967404e2857ccbe4d7d82e26b5c6db86937c2559383",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/7545916a-3c87-4102-b317-74ecbc75f6c7/blobs/ac/acf5ee53f72daf6ca5976da4b9178f27149d97663368d346f2ff7b067475c788"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": {
-      "revision": null,
-      "id": "de2e3967-5d77-46b8-bdfe-bf463c814a0d"
+      "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+      "id": "7e3674cd-2919-4d9a-864e-777991f93313"
     },
-    "revisions": {},
+    "revisions": {
+      "4c42d8d7-a230-45f8-9751-40b88f0afc4b": [
+        {
+          "id": "ae46460d-1c68-4089-b064-966660d57751",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797434814097,
+          "contentHash": "b492889ea198095dc4000ccca91756002865fa7ca2bd3ae228543a42826f19c3",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "427fca18-272c-4383-9e5a-1df9f4a5e843"
+        }
+      ],
+      "13cdd3c8-b51e-47da-bef5-0b626a04ab1e": [
+        {
+          "id": "394ffcb5-6fe4-447e-b878-699810c2992d",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797435416164,
+          "contentHash": "d019e117f23279fceb35f0b5aba27746238de880dd7e47b4474f612a32b953cf",
+          "revision": "13cdd3c8-b51e-47da-bef5-0b626a04ab1e",
+          "inputFingerprint": "a68f9a13c0fd480b753a92fd8e7231ea5d67e09ac4a14231a51f629e0c856923",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c4845fcb-91e8-429a-9ec2-f91b6ae31312"
+        }
+      ],
+      "b53aaf33-0603-4dca-9c3a-c613b24ff518": [
+        {
+          "id": "e0dc0fd8-cd9b-4dba-b3f5-55b5b508649f",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797435430961,
+          "contentHash": "2949af428300483da0bd802834b7ce83b3dbfc05c6cebcb02c0249b13bb8e729",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c4845fcb-91e8-429a-9ec2-f91b6ae31312"
+        }
+      ],
+      "280e6ec6-c7ee-4114-8c46-d1fea48941ec": [
+        {
+          "id": "7e3674cd-2919-4d9a-864e-777991f93313",
+          "scope": "project",
+          "report": "/Users/alessandrocaroli/Documents/Github/didap/media/cruciverba-lab/hero/.hyperframes/artifacts/checks/7e3674cd-2919-4d9a-864e-777991f93313.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797435470553,
+          "contentHash": "2949af428300483da0bd802834b7ce83b3dbfc05c6cebcb02c0249b13bb8e729",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": [
       {
-        "id": "7048fe42-92eb-4d30-90d1-40257a1d1013",
+        "id": "7862ec3c-42e8-405d-b76f-1b1ebc3630df",
         "scope": "project",
-        "report": "C:\\Users\\aless\\Documents\\GitHub\\didap\\media\\cruciverba-lab\\hero\\.hyperframes\\artifacts\\checks\\7048fe42-92eb-4d30-90d1-40257a1d1013.json",
+        "report": "/Users/alessandrocaroli/Documents/Github/didap/media/cruciverba-lab/hero/.hyperframes/artifacts/checks/7862ec3c-42e8-405d-b76f-1b1ebc3630df.json",
         "metadata": {
           "ok": true,
           "browserSkipped": false,
@@ -46,44 +308,25 @@
             "maxIssues": 80,
             "collapseStatic": true,
             "tolerance": 2,
-            "timeout": 3000,
+            "timeout": 45000,
+            "cache": true,
             "contrast": true,
+            "craft": true,
             "strict": false,
             "snapshots": false,
-            "browserGpuMode": "auto"
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
           }
         },
-        "createdAt": 1793189643913,
-        "contentHash": "dce230d63d4168b99ff8533e56eb56783c33a4189c60540105ca8d3baf6674e5",
+        "createdAt": 1797434798488,
+        "contentHash": "f5b5420d6e8cf632fd23a465dd0e5d34190fd4ad70afeae53c06b7dcb26bb4ff",
         "revision": null,
-        "inputFingerprint": "08f9d95cb918413132cc91592083ad7198e40d4f8efd6a7acb3ff240a6cdd99d",
-        "inputScope": "local-project-files",
-        "attribution": "unversioned"
-      },
-      {
-        "id": "de2e3967-5d77-46b8-bdfe-bf463c814a0d",
-        "scope": "project",
-        "report": "C:\\Users\\aless\\Documents\\GitHub\\didap\\media\\cruciverba-lab\\hero\\.hyperframes\\artifacts\\checks\\de2e3967-5d77-46b8-bdfe-bf463c814a0d.json",
-        "metadata": {
-          "ok": true,
-          "browserSkipped": false,
-          "options": {
-            "samples": 9,
-            "atTransitions": false,
-            "maxIssues": 80,
-            "collapseStatic": true,
-            "tolerance": 2,
-            "timeout": 3000,
-            "contrast": true,
-            "strict": false,
-            "snapshots": false,
-            "browserGpuMode": "auto"
-          }
-        },
-        "createdAt": 1793189654950,
-        "contentHash": "dce230d63d4168b99ff8533e56eb56783c33a4189c60540105ca8d3baf6674e5",
-        "revision": null,
-        "inputFingerprint": "08f9d95cb918413132cc91592083ad7198e40d4f8efd6a7acb3ff240a6cdd99d",
+        "inputFingerprint": "208a80d9280d41bd69303a072d808325c04757c3345525c9bd001d211ea32c34",
         "inputScope": "local-project-files",
         "attribution": "unversioned"
       }
@@ -91,82 +334,1215 @@
   },
   "snapshots": {
     "latest": {
-      "revision": null,
-      "id": "17db2c7b-ba6e-4717-bafd-c4d384797385-2"
+      "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+      "id": "bfe0ed11-a92e-4005-97f8-1fc81d6c4a0a-1"
     },
-    "revisions": {},
-    "unversioned": [
-      {
-        "scope": "full",
-        "id": "17db2c7b-ba6e-4717-bafd-c4d384797385-0",
-        "image": "C:\\Users\\aless\\Documents\\GitHub\\didap\\media\\cruciverba-lab\\hero\\.hyperframes\\artifacts\\snapshots\\87234dc9-4806-45b9-aae1-48444fb932a7\\frame-00-at-5.2s.png",
-        "time": 5.2,
-        "metadata": {
-          "width": 1920,
-          "height": 1152,
-          "zoomScale": 1,
-          "browserGpuMode": "auto",
-          "warnings": [],
-          "partial": false
+    "revisions": {
+      "4c42d8d7-a230-45f8-9751-40b88f0afc4b": [
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-0",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-00-at-1.5s.png",
+          "time": 1.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825166,
+          "contentHash": "0a61b93995ac08129a64dfa8bfdbfb9d9c0ac6d0d60b5b0b21e10e771bbe92d0",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
         },
-        "createdAt": 1793189661745,
-        "contentHash": "82bef52c3ad6386619c694a0e0d6bc3497bd93ddc170b3130ebd75d55e8da606",
-        "revision": null,
-        "inputFingerprint": "08f9d95cb918413132cc91592083ad7198e40d4f8efd6a7acb3ff240a6cdd99d",
-        "inputScope": "local-project-files",
-        "attribution": "unversioned"
-      },
-      {
-        "scope": "full",
-        "id": "17db2c7b-ba6e-4717-bafd-c4d384797385-1",
-        "image": "C:\\Users\\aless\\Documents\\GitHub\\didap\\media\\cruciverba-lab\\hero\\.hyperframes\\artifacts\\snapshots\\87234dc9-4806-45b9-aae1-48444fb932a7\\frame-01-at-11.95s.png",
-        "time": 11.95,
-        "metadata": {
-          "width": 1920,
-          "height": 1152,
-          "zoomScale": 1,
-          "browserGpuMode": "auto",
-          "warnings": [],
-          "partial": false
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-1",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-01-at-3.4s.png",
+          "time": 3.4,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825166,
+          "contentHash": "afafe27edb5c1c79a3b1601f27db3b8a4b97ad2f242170e8e6e3931257889c46",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
         },
-        "createdAt": 1793189661745,
-        "contentHash": "fd6fc1a322664cc330093966354995af5036150a0463fd62cd83e22ffdf60ec9",
-        "revision": null,
-        "inputFingerprint": "08f9d95cb918413132cc91592083ad7198e40d4f8efd6a7acb3ff240a6cdd99d",
-        "inputScope": "local-project-files",
-        "attribution": "unversioned"
-      },
-      {
-        "scope": "full",
-        "id": "17db2c7b-ba6e-4717-bafd-c4d384797385-2",
-        "image": "C:\\Users\\aless\\Documents\\GitHub\\didap\\media\\cruciverba-lab\\hero\\.hyperframes\\artifacts\\snapshots\\87234dc9-4806-45b9-aae1-48444fb932a7\\frame-02-at-11.64s.png",
-        "time": 11.64,
-        "metadata": {
-          "width": 1920,
-          "height": 1152,
-          "zoomScale": 1,
-          "browserGpuMode": "auto",
-          "warnings": [],
-          "partial": false
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-2",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-02-at-4.5s.png",
+          "time": 4.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825166,
+          "contentHash": "05dc6d2675a7ca1d690988423ab0513e9958d04648747a580879a43adcb08768",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
         },
-        "createdAt": 1793189661745,
-        "contentHash": "fd6fc1a322664cc330093966354995af5036150a0463fd62cd83e22ffdf60ec9",
-        "revision": null,
-        "inputFingerprint": "08f9d95cb918413132cc91592083ad7198e40d4f8efd6a7acb3ff240a6cdd99d",
-        "inputScope": "local-project-files",
-        "attribution": "unversioned"
-      }
-    ]
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-3",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-03-at-5.6s.png",
+          "time": 5.6,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825166,
+          "contentHash": "83a860df89599accc3ff79ca4f2ebe4a4409fcb394c0c51e05bb0a642d3973c6",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-4",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-04-at-6.3s.png",
+          "time": 6.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825166,
+          "contentHash": "305e11e4d2ca652cb87fe31429a538611ca9231c72ad9ba87ff9d92e6f2b8537",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-5",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-05-at-7s.png",
+          "time": 7,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825167,
+          "contentHash": "4f86cd218fac3e48983e73861daf07576e9bc4984c61c7552bdd1531c0f3ebf7",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-6",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-06-at-7.6s.png",
+          "time": 7.6,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825167,
+          "contentHash": "9e6b4cdf6a4b620036fa47f32ed4b931913830b1834e97e11942212ceeae0bc3",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b46d29ad-7791-4b45-aabf-5236017d5a61-7",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap1/frame-07-at-9s.png",
+          "time": 9,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434825167,
+          "contentHash": "0f0f537faf717bcbb3c7d98dda1967cf8ce1789d013af2832b74b1032f892953",
+          "revision": "4c42d8d7-a230-45f8-9751-40b88f0afc4b",
+          "inputFingerprint": "eeac7ee973b9a4406919fb41c15a96832d5592be1068dc7317a97f3634cc7c8d",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "e7b6d0b9-eb0c-45ee-b77e-8d0c9d8b771f": [
+        {
+          "scope": "full",
+          "id": "67606d1c-0f26-43f6-a78f-c465dc52c068-0",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap2/frame-00-at-4.5s.png",
+          "time": 4.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434847822,
+          "contentHash": "05dc6d2675a7ca1d690988423ab0513e9958d04648747a580879a43adcb08768",
+          "revision": "e7b6d0b9-eb0c-45ee-b77e-8d0c9d8b771f",
+          "inputFingerprint": "cbe6c3d98904d24cc9ee0653dbec257458234565f04fe3c8c10bce1fed4e58ce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "67606d1c-0f26-43f6-a78f-c465dc52c068-1",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap2/frame-01-at-7.92s.png",
+          "time": 7.92,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434847822,
+          "contentHash": "590ac6f22c725a177f4cfa1326b25d2c179e3bd78ff8ae972d5ca1415834b02f",
+          "revision": "e7b6d0b9-eb0c-45ee-b77e-8d0c9d8b771f",
+          "inputFingerprint": "cbe6c3d98904d24cc9ee0653dbec257458234565f04fe3c8c10bce1fed4e58ce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "67606d1c-0f26-43f6-a78f-c465dc52c068-2",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap2/frame-02-at-7.98s.png",
+          "time": 7.98,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434847822,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "e7b6d0b9-eb0c-45ee-b77e-8d0c9d8b771f",
+          "inputFingerprint": "cbe6c3d98904d24cc9ee0653dbec257458234565f04fe3c8c10bce1fed4e58ce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "67606d1c-0f26-43f6-a78f-c465dc52c068-3",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap2/frame-03-at-9s.png",
+          "time": 9,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434847822,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "e7b6d0b9-eb0c-45ee-b77e-8d0c9d8b771f",
+          "inputFingerprint": "cbe6c3d98904d24cc9ee0653dbec257458234565f04fe3c8c10bce1fed4e58ce",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "7fd4b481-6f50-4699-80c7-a84913110bcb": [
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-0",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-00-at-4.8s.png",
+          "time": 4.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "6a287f57acd34f93fcf41389fe3bce9edbfcfe362a3ee14f80e244fc2217e5f5",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-1",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-01-at-5.091s.png",
+          "time": 5.090909090909091,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "8a19443a0bfb8ca8c199daec50f9c4446780d19794763a9c0c24963dc9340b9c",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-2",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-02-at-5.382s.png",
+          "time": 5.381818181818182,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "df996b837ea607c07e6ad8e342590e4962d891bb6d21c0f00407d91c78a21c26",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-3",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-03-at-5.673s.png",
+          "time": 5.672727272727273,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "5251edd4b4d207b858591413b0a2d18dbaffffe634068c17e57a177cc0b8f028",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-4",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-04-at-5.964s.png",
+          "time": 5.963636363636364,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "2fb00d70388d2606fddf0e0b854fe60e0a236c123ee05bf2f1d190b1f9f6a987",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-5",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-05-at-6.255s.png",
+          "time": 6.254545454545454,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "8658b8b10473c979ab64175f149e7795703c8a92d756803063788451316532bb",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-6",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-06-at-6.545s.png",
+          "time": 6.545454545454546,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "50df7a990cc3ffb3ebfd4b47510e2e4173fee6c7d5fdb57ff38e14dc11b310df",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-7",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-07-at-6.836s.png",
+          "time": 6.836363636363636,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "ef14ee97135e80ddb2c6218528fd95e9ba1f0104597c675feaa66e51e8ef0de9",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-8",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-08-at-7.127s.png",
+          "time": 7.127272727272727,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "da788b02816a975b7f87c34d00836d1f3ccdd8bf90c2988de1d53c0ec842f855",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-9",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-09-at-7.418s.png",
+          "time": 7.418181818181818,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "4328ebe2aeec8c3142555fa57e29e8c4deb1e697f97b70fc4df9e97005f52ce9",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-10",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-10-at-7.709s.png",
+          "time": 7.709090909090909,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "32b5241cffd44c60d70cc1237582ebf8ef6f2933a6fbca28650a284b2aa77aaa",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "6838cdb0-6428-4f93-adcb-e323efa04275-11",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snap3/frame-11-at-8s.png",
+          "time": 8,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797434868122,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "7fd4b481-6f50-4699-80c7-a84913110bcb",
+          "inputFingerprint": "52d811d12e47628dc19ae07d4afc799633baf116a5dcfdffc047e9417cbba6b8",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "b53aaf33-0603-4dca-9c3a-c613b24ff518": [
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-0",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-00-at-0.5s.png",
+          "time": 0.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "22f447087b3a9c6d7dfc3db9b0ca58c524a809f383aeeeedb44d51de6ac3402a",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-1",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-01-at-0.739s.png",
+          "time": 0.7391304347826086,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "9712e7513a9f180fd06364075c0998cb7711923a7495522cc79e43e3d4e1462f",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-2",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-02-at-0.978s.png",
+          "time": 0.9782608695652174,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "029ee5d312caf1f6f655f1520a489c005f41f73810c09965612e09fded5ea620",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-3",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-03-at-1.217s.png",
+          "time": 1.2173913043478262,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "b56103ae4861b41c865d24df22fa46035c81011464c2966181e190ebd12e739f",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-4",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-04-at-1.457s.png",
+          "time": 1.4565217391304348,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "2c5be98961a5c12184a8269dc4dbac5bdd9cf1c78e8a988efc683679b6ca3eda",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-5",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-05-at-1.696s.png",
+          "time": 1.6956521739130435,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "1f6817662d1a9e2de84760cf13683b4940cc3f44494702b3ea6a85674a824f6f",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-6",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-06-at-1.935s.png",
+          "time": 1.934782608695652,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "05128c316bbcf289b5544b3e1bfeb42fd635ad5bf2bb31046fef878ab37b5b1e",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-7",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-07-at-2.174s.png",
+          "time": 2.1739130434782608,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "94656f3b461d60d6f3cf873edd168a3bbd94bbd2b521a5de29c1fd9579eb979b",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-8",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-08-at-2.413s.png",
+          "time": 2.4130434782608696,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "839a36f6d011f2bbe3b4f0f2798f6035b47a10f175f5c3d78856180082980943",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-9",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-09-at-2.652s.png",
+          "time": 2.652173913043478,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "0539f0f267f8480df05d25db1fcdd61595b2e4290a01a6df256ab0bbddb970bd",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-10",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-10-at-2.891s.png",
+          "time": 2.891304347826087,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "0539f0f267f8480df05d25db1fcdd61595b2e4290a01a6df256ab0bbddb970bd",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-11",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-11-at-3.13s.png",
+          "time": 3.130434782608696,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "239233026e8bb420dfc19f3ca840448b106b9b9dee621716308eeeb3ad1940c0",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-12",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-12-at-3.37s.png",
+          "time": 3.369565217391304,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435811,
+          "contentHash": "281ffa431adbfbe9f15e681e5c01f9034d6559367abb76adbcd780d04bdf27d1",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-13",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-13-at-3.609s.png",
+          "time": 3.608695652173913,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "7681b3a38145c6160530b605f0b78bd237407c9f2d61eec5d457393c93c51f77",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-14",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-14-at-3.848s.png",
+          "time": 3.847826086956522,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "09638980c47f77235d2f1dc7391acde630b071a2d1a501405f58c53239710683",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-15",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-15-at-4.087s.png",
+          "time": 4.086956521739131,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "974ad50cd25dabfb3a627da620234930c23c126b36a2f20b6bdf687ab3c80de2",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-16",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-16-at-4.326s.png",
+          "time": 4.326086956521739,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "4b0ede457156e3d4c56ef9346dbf05e3eddb10c92459b0cb56b62b34e72e4114",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-17",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-17-at-4.565s.png",
+          "time": 4.565217391304348,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "ffdfadf06ebca3058a62fc93aeedc9009435b16df7295fd46385bcd8adbbfc59",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-18",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-18-at-4.804s.png",
+          "time": 4.804347826086956,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "2061d44309f6b255ab7548f7493f1f051d2a7c581c10b6a6252a6e49e3acbbf4",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-19",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-19-at-5.043s.png",
+          "time": 5.043478260869565,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "7aa63ee120dc515ba1b63350bffb91bf3e50f6f83fc0f09203ab25f64e712b5e",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-20",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-20-at-5.283s.png",
+          "time": 5.282608695652174,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "ffc65ed442a738e27576fa116656584d3139a962bac79e8254914565a93c1ef4",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-21",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-21-at-5.522s.png",
+          "time": 5.521739130434782,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-22",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-22-at-5.761s.png",
+          "time": 5.760869565217392,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "0d83ba89-18f6-4947-b1f2-478324acaa77-23",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2a/frame-23-at-6s.png",
+          "time": 6,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435435812,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "b53aaf33-0603-4dca-9c3a-c613b24ff518",
+          "inputFingerprint": "467c1cf1fe6718900aba505d3fbae9f5ef08130e84ecefc710a0f3f759959054",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "280e6ec6-c7ee-4114-8c46-d1fea48941ec": [
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-0",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-00-at-1s.png",
+          "time": 1,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "9e594b52e07737c1c71226581a0724e640d7f7c16738a19069c448dc512f4244",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-1",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-01-at-2.6s.png",
+          "time": 2.6,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "6a287f57acd34f93fcf41389fe3bce9edbfcfe362a3ee14f80e244fc2217e5f5",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-2",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-02-at-3.5s.png",
+          "time": 3.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "630944655216a66f98ebc51179b0afe791314dbf86abc7b98d8e9ba3eb1fae20",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-3",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-03-at-3.85s.png",
+          "time": 3.85,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "582fbdb9bceb0f10413874d041ed06d827dd911f535522fee9a314de5f4616e3",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-4",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-04-at-4.1s.png",
+          "time": 4.1,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "7c5972a85877f90173c05fcea1d0f7811e3948049beec14543630caa31809eba",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-5",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-05-at-4.4s.png",
+          "time": 4.4,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "c853486b260ef4ec5abe0e5b811ac20d06db816939475880b04e679a6b603007",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-6",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-06-at-4.8s.png",
+          "time": 4.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "f398ea1298f90403d3c66cf62457e0cf20777cb0043e8b66f5b62855b0acc46d",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-7",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-07-at-5.3s.png",
+          "time": 5.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "f832dd8056a2a0b1cb2665883fdab126856cf61dbc3778e496e719bf185e0741",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "b8fb2078-eed1-483c-b8f9-33feb0b2a147-8",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/v2b/frame-08-at-7s.png",
+          "time": 7,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435483338,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bfe0ed11-a92e-4005-97f8-1fc81d6c4a0a-0",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/sw-hero/frame-00-at-5.47s.png",
+          "time": 5.47,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435524209,
+          "contentHash": "590ac6f22c725a177f4cfa1326b25d2c179e3bd78ff8ae972d5ca1415834b02f",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "bfe0ed11-a92e-4005-97f8-1fc81d6c4a0a-1",
+          "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/sw-hero/frame-01-at-5.53s.png",
+          "time": 5.53,
+          "metadata": {
+            "width": 1920,
+            "height": 1152,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1797435524209,
+          "contentHash": "1230ae3c6e31cae491a53f2a01aada1ba70b30f40a9f2ec8105d86df916d31aa",
+          "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+          "inputFingerprint": "24dfbc8bd88ee038ffcaf55ec378329c0ee2b5afeef52955bc9510e28ca5a567",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
   },
   "renders": {
     "latest": {
-      "id": "a47f595e-efa7-4484-8b22-9f4cbf52bff6",
-      "completedAt": 1793189692970,
-      "output": "C:\\Users\\aless\\AppData\\Local\\Temp\\claude\\c--Users-aless-Documents-GitHub-didap\\08210ad3-03ac-478f-a51f-ad865a6661e6\\scratchpad\\cruciverba-lab\\out\\hero.mp4",
+      "id": "c4845fcb-91e8-429a-9ec2-f91b6ae31312",
+      "completedAt": 1797435504690,
+      "output": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/r-hero.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "280e6ec6-c7ee-4114-8c46-d1fea48941ec"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "280e6ec6-c7ee-4114-8c46-d1fea48941ec",
+      "128b9803-1234-496b-bee7-e8a5fa5f8cbe"
+    ]
   },
   "pendingArtifactCleanup": []
 }

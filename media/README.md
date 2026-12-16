@@ -55,13 +55,15 @@ soluzioni, nomi propri inventati. L'indice a destra, con l'etichetta della voce 
 circa x 80-100% dello schermo fra y 28% e 72%: in quella fascia i contenuti stanno entro x 76%
 del fotogramma.
 
-- CityFix: il giro di una segnalazione sulla mappa dell'hero. Il cittadino manda foto e
-  posizione dal telefono, il segnaposto cade rosso, il Comune affida all'impresa (giallo),
-  l'impresa ripara, il segnaposto diventa verde, il contatore sale e il cittadino riceve la
-  conferma. `node media/cityfix/build-home.mjs` scrive `home/index.html` e
-  `home-mobile/index.html` (mappa girata di 90 gradi e ingrandita x1,13) e legge solo file del
-  repo (`pixel-icons.json`, `osm/roads.json`). Colori e ombre della landing; un alone bianco
-  largo e sfumato tiene calma la zona del logo (`cityfix-wordmark.svg`). Poster 9,9 s.
+- CityFix: solo la mappa dell'hero e tre segnaposto. Cadono uno dopo l'altro (0,7, 1,45 e
+  2,2 s) con un rimbalzo e un'onda attorno, rosso, giallo e verde; poi il giallo e il rosso
+  saltano e diventano verdi con la spunta, e alla fine spariscono per tornare alla mappa vuota
+  del primo fotogramma. Da telefono un segnaposto sta sopra il logo e due sotto, fuori dal
+  riquadro del logo e sopra la nuvoletta. La mappa è ferma: farla respirare (`ZOOM` nello
+  script) porta il video da 0,3 a 1,1 MB e sfoca le strade. `node media/cityfix/build-home.mjs`
+  scrive `home/index.html` e `home-mobile/index.html` (mappa girata di 90 gradi e ingrandita
+  x1,13) e legge solo file del repo (`pixel-icons.json`, `osm/roads.json`). Colori della
+  landing, logo `cityfix-wordmark.svg`. Il sito usa solo `home-mobile`. Poster 4,8 s.
 - Helllo: le due persone dell'illustrazione chiave ricevono ciascuna la scheda dell'altra,
   tutte e due dicono helllo, c'è il match (bollino lll e cavo rosso fra i telefoni) e la chat si
   apre con le bolle. `node media/helllo/home.mjs` (gemello di `build.mjs`) scrive
@@ -71,18 +73,30 @@ del fotogramma.
 - Cruciverba Lab: i dieci giochi del giorno come carte, il cruciverba che si scrive e i rulli che
   girano fino a MORSO (spunte), la classifica dove la nostra riga sale al primo posto, il foglio
   del calendario che si strappa e le carte che si girano per il giorno dopo. Dietro, molto
-  chiara, la griglia inclinata di -7 gradi come il marchio. `python media/cruciverba-lab/scripts/home.py media/cruciverba-lab/home/index.html 1920 1152`
-  (e `home-mobile/index.html 1080 2340`); il font Caprasimo è in `assets/fonts/`. Logo
-  `cruciverba-lab-wordmark.svg`. Poster 8,65 s.
+  chiara, la griglia inclinata di -7 gradi come il marchio. `python media/cruciverba-lab/scripts/home.py media/cruciverba-lab/home/index.html 1920 1152`;
+  il font Caprasimo è in `assets/fonts/`. Logo `cruciverba-lab-wordmark.svg`. Poster 8,65 s.
+  Da telefono invece `home-mobile` è l'animazione dell'hero in verticale (CRUCIVERBA che
+  scende e LAB in orizzontale, che diventano il marchio, vedi la sezione Cruciverba Lab più
+  sotto), scritta da `hero.py`: il marchio si forma nel video, a 50% x e 30% y, e il sito non
+  ci mette sopra il suo.
 - Fanta Rainbow: il giro di un'asta nello stile nuovo dell'app, su fondo nero. La carta del
   calciatore blu con la banda lime, tre telefoni che rilanciano col tasto arcobaleno, il
   countdown che riparte a ogni rilancio, il martello e la carta che vola nella rosa di chi
-  vince. Tutto è in `assets/asta.js` e `asta.css`, uguali in `home` e `home-mobile` (se
-  cambiano, si copiano nell'altro); `index.html` ha solo la disposizione
+  vince. Tutto è in `home/assets/asta.js` e `asta.css`; `index.html` ha solo la disposizione
   (`window.__astaConfig`). Font Barlow Condensed corsivo (OFL, al posto di Thunder) e Archivo,
-  licenze in `assets/fonts/`. Da telefono la carta sta in alto (y 5-19%) sopra il logo e i tre
-  telefoni sotto, uno per colonna, da y 40% a y 66% (dal 68% c'è la nuvoletta di Didi). Logo
-  `fanta-rainbow-wordmark.svg`, con un alone scuro dal sito. Poster a 0 s, il primo fotogramma.
+  licenze in `assets/fonts/`. Logo `fanta-rainbow-wordmark.svg`.
+  Poster a 0 s, il primo fotogramma.
+  Da telefono `home-mobile` (10 s) è un solo momento dell'asta: il tasto tondo con l'anello
+  arcobaleno di `asta.css`, che qui fa anche da countdown (3 s, come in `asta.js`). L'anello si
+  svuota; a ogni rilancio il tasto si preme, partono due onde (verde e blu, come nella
+  copertina `fanta-rainbow.svg`), l'offerta sale (1, 12, 18, 25, 32) e l'anello torna pieno.
+  Dopo l'ultimo rilancio scende fino a zero, diventa verde lime con l'offerta (lotto chiuso) e
+  si richiude nel centro, da dove esce `fanta-rainbow-wordmark.svg` (copiato in `assets/`),
+  largo metà schermo, a 50% x e 30% y. Il marchio resta fino a 9,35 s e sparisce entro 9,85 s,
+  così il loop riparte dal nero. Tutto sta fra y 11% e 49%. Il marchio si forma nel video e il
+  sito non ci mette sopra il suo. C'è solo `index.html` (ogni stato è funzione del tempo,
+  nessuno script generatore), font Barlow Condensed corsivo 800. Poster 8,5 s, il marchio
+  intero.
 
 ## CityFix: le illustrazioni della landing
 
@@ -154,6 +168,26 @@ carta del marchio. Helllo è a 24 fps: `--fps 24`, e lo stesso nel render.
 
 ## Cruciverba Lab
 
+- `hero` (1920x1152, 9 s), `hero-mobile` (960x576, la scheda da telefono) e `home-mobile`
+  (1080x2340, lo sfondo della home da telefono): le caselle del cruciverba compaiono e si
+  scrivono, CRUCIVERBA in orizzontale e LAB in verticale sulla A finale, con due caselle
+  nere (fino a 2,5 s); poi le lettere se ne vanno, la riga prende la rincorsa e si richiude a
+  cascata nella B, le nove caselle intorno alla A diventano il marchio (la A rossa con
+  un'onda, le righe nere che si allargano, -7 gradi con un accenno di rimbalzo) e a 5,5 s
+  c'è `cruciverba-lab-wordmark.svg`, copiato in `assets/`. Il marchio resta fermo fino a
+  8,55 s e sparisce nell'ultimo mezzo secondo, così il loop riparte dal foglio vuoto. Da
+  desktop `hero` è anche lo sfondo della home: parole e marchio stanno fra y 18% e 56% e
+  entro x 82%. In `home-mobile` lo schema è trasposto: CRUCIVERBA scende dall'alto (la C ha
+  l'1), LAB attraversa la A in fondo da sinistra a destra (la L ha il 2), le nere stanno sopra
+  la L e sotto l'ultima B, e la colonna si richiude verso il basso. Caselle da 96 px, tutto
+  fra y 9% e 54%; il marchio cresce fino a metà larghezza e finisce a 50% x e 30% y. Li scrive
+
+      python media/cruciverba-lab/scripts/hero.py media/cruciverba-lab/hero/index.html 1920 1152
+      python media/cruciverba-lab/scripts/hero.py media/cruciverba-lab/hero-mobile/index.html 960 576
+      python media/cruciverba-lab/scripts/hero.py media/cruciverba-lab/home-mobile/index.html 1080 2340
+
+  Codifica come sopra: senza scala `hero` e `hero-mobile`, `home-mobile` con
+  `-vf scale=720:1560:flags=lanczos`. Poster 7 s, il marchio intero.
 - `alveare-telefono` (pair, 13 s) e `ghigliottina-telefono` (feature[1], 12 s): la pagina
   da telefono del sito (misurata a 390 px e scalata x2.769). Gli schermi li scrivono
   `scripts/alveare_schermo.py` e `scripts/ghigliottina_schermo.py` (parti comuni in

@@ -1,50 +1,306 @@
 {
   "version": 1,
   "historyId": "23d1cd34-0002-4f88-b2a0-54598ca05c3b",
-  "currentRevision": null,
+  "currentRevision": "d1687e39-26e2-4ea8-8b51-57bab14a1da6",
   "pendingChanges": false,
   "files": {
+    "assets/cruciverba-lab-wordmark.svg": {
+      "hash": "6f7b7827f7e4d7abfd2c2cbc5e60609b4a7a3f942239daf9368126316fab75e9",
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/6f/6f7b7827f7e4d7abfd2c2cbc5e60609b4a7a3f942239daf9368126316fab75e9"
+    },
     "assets/fonts/caprasimo-400.woff2": {
       "hash": "8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\23d1cd34-0002-4f88-b2a0-54598ca05c3b\\blobs\\8b\\8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/8b/8be0594f223844d398b066640ab4303555978a8a72c6558ff769251007bd431a"
     },
     "assets/fonts/piazzolla-var-italic.woff2": {
       "hash": "df279da961fdf9b9a37b0e3dcdff5092b8d98df165f510443961e99949b793f4",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\23d1cd34-0002-4f88-b2a0-54598ca05c3b\\blobs\\df\\df279da961fdf9b9a37b0e3dcdff5092b8d98df165f510443961e99949b793f4"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/df/df279da961fdf9b9a37b0e3dcdff5092b8d98df165f510443961e99949b793f4"
     },
     "assets/fonts/piazzolla-var.woff2": {
       "hash": "d157ebfdf365841501586e0ba0dbd5677cbd7c6cce64ddaa849a8fb1384b8997",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\23d1cd34-0002-4f88-b2a0-54598ca05c3b\\blobs\\d1\\d157ebfdf365841501586e0ba0dbd5677cbd7c6cce64ddaa849a8fb1384b8997"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/d1/d157ebfdf365841501586e0ba0dbd5677cbd7c6cce64ddaa849a8fb1384b8997"
     },
     "hyperframes.json": {
       "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\23d1cd34-0002-4f88-b2a0-54598ca05c3b\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "36a418593edd6f937ff8850f28997984c1ba167535c6955854894e58cb4d9cf2",
-      "content": "C:\\Users\\aless\\.cache\\hyperframes\\history\\23d1cd34-0002-4f88-b2a0-54598ca05c3b\\blobs\\36\\36a418593edd6f937ff8850f28997984c1ba167535c6955854894e58cb4d9cf2"
+      "hash": "9698bfa801007de9841f553bac51fc456e0dfb1a27f699382f048017bd4a9966",
+      "content": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/96/9698bfa801007de9841f553bac51fc456e0dfb1a27f699382f048017bd4a9966"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "eb59e2e4-3072-4f3c-b550-67a0913344c5": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797435417307,
+      "endedAt": 1797435417307,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/53/53713a1a0f6b7339eb4d804044d5bc3043c52a4dab6592978ad8dca0b158fe8d",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/0b/0bdd315f3c8dd94b68d4fdf004045bc2aeefd8f01614c092ee92ff1a1bacd4b2"
+        }
+      }
+    },
+    "d1687e39-26e2-4ea8-8b51-57bab14a1da6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797435471946,
+      "endedAt": 1797435471947,
+      "files": {
+        "index.html": {
+          "before": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/0b/0bdd315f3c8dd94b68d4fdf004045bc2aeefd8f01614c092ee92ff1a1bacd4b2",
+          "after": "/Users/alessandrocaroli/.cache/hyperframes/history/23d1cd34-0002-4f88-b2a0-54598ca05c3b/blobs/96/9698bfa801007de9841f553bac51fc456e0dfb1a27f699382f048017bd4a9966"
+        }
+      }
+    }
+  },
   "checks": {
-    "latest": null,
-    "revisions": {},
-    "unversioned": []
+    "latest": {
+      "revision": "d1687e39-26e2-4ea8-8b51-57bab14a1da6",
+      "id": "316cd5d2-d7d0-450d-b815-5dcba012b558"
+    },
+    "revisions": {
+      "eb59e2e4-3072-4f3c-b550-67a0913344c5": [
+        {
+          "id": "76af2cb6-315f-4db8-b3a9-cc7da65fef14",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797435419279,
+          "contentHash": "67f3cb131368735aa88a99e887fb5200c519d2a431627de62ddefa5d1e71a8b9",
+          "revision": "eb59e2e4-3072-4f3c-b550-67a0913344c5",
+          "inputFingerprint": "b361117b43a6eaf363bb573dc81225e93a492f610a1addb8aa6cf2b85b1032f3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "8deeb94c-79bc-4eff-9d5d-11197f6de66c"
+        }
+      ],
+      "d1687e39-26e2-4ea8-8b51-57bab14a1da6": [
+        {
+          "id": "316cd5d2-d7d0-450d-b815-5dcba012b558",
+          "scope": "project",
+          "report": "/Users/alessandrocaroli/Documents/Github/didap/media/cruciverba-lab/hero-mobile/.hyperframes/artifacts/checks/316cd5d2-d7d0-450d-b815-5dcba012b558.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797435473746,
+          "contentHash": "e134d76abdbd094aea272e0d0a27cd7d89d077347c52ffce45cf8e5728070f7f",
+          "revision": "d1687e39-26e2-4ea8-8b51-57bab14a1da6",
+          "inputFingerprint": "411b16683496eed7857012f0153b7a56e956d03dd1ce870abab871560a9dda32",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "94d0788c-611e-473b-a696-d71d4e6a5f31",
+        "scope": "project",
+        "report": "/Users/alessandrocaroli/Documents/Github/didap/media/cruciverba-lab/hero-mobile/.hyperframes/artifacts/checks/94d0788c-611e-473b-a696-d71d4e6a5f31.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797434883339,
+        "contentHash": "1e2c762b46ac0d724db5eb9128cc4d91ef64323eee2916e019518ac83fa52e8b",
+        "revision": null,
+        "inputFingerprint": "fe26545899300f080d1008e05c22af70448a1d88b226bbe8ed0a95f552e10239",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
   },
   "snapshots": {
-    "latest": null,
+    "latest": {
+      "revision": null,
+      "id": "1b1eb77b-5fe1-4391-9773-32eb36fa5d1d-4"
+    },
     "revisions": {},
-    "unversioned": []
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "1b1eb77b-5fe1-4391-9773-32eb36fa5d1d-0",
+        "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snapm/frame-00-at-2s.png",
+        "time": 2,
+        "metadata": {
+          "width": 960,
+          "height": 576,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797434885820,
+        "contentHash": "517032744eddef0baf5e021f3b5a48b6cc2592d82058bb6831e68b15266aaf33",
+        "revision": null,
+        "inputFingerprint": "fe26545899300f080d1008e05c22af70448a1d88b226bbe8ed0a95f552e10239",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1b1eb77b-5fe1-4391-9773-32eb36fa5d1d-1",
+        "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snapm/frame-01-at-4.5s.png",
+        "time": 4.5,
+        "metadata": {
+          "width": 960,
+          "height": 576,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797434885820,
+        "contentHash": "d761ab8915ea19f6e42e724041e0dd69fb60b14fc0a758937389786b9d42d13e",
+        "revision": null,
+        "inputFingerprint": "fe26545899300f080d1008e05c22af70448a1d88b226bbe8ed0a95f552e10239",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1b1eb77b-5fe1-4391-9773-32eb36fa5d1d-2",
+        "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snapm/frame-02-at-6.4s.png",
+        "time": 6.4,
+        "metadata": {
+          "width": 960,
+          "height": 576,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797434885820,
+        "contentHash": "88908d6fee6721149a749e08368fd7b1e052ab2a1862439f58d232e8929e7131",
+        "revision": null,
+        "inputFingerprint": "fe26545899300f080d1008e05c22af70448a1d88b226bbe8ed0a95f552e10239",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1b1eb77b-5fe1-4391-9773-32eb36fa5d1d-3",
+        "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snapm/frame-03-at-7s.png",
+        "time": 7,
+        "metadata": {
+          "width": 960,
+          "height": 576,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797434885820,
+        "contentHash": "621264cca1bb1303b107e33b330f03aad8d28ea6bc94009f36c6d7b61a3b66ac",
+        "revision": null,
+        "inputFingerprint": "fe26545899300f080d1008e05c22af70448a1d88b226bbe8ed0a95f552e10239",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "scope": "full",
+        "id": "1b1eb77b-5fe1-4391-9773-32eb36fa5d1d-4",
+        "image": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/snapm/frame-04-at-9s.png",
+        "time": 9,
+        "metadata": {
+          "width": 960,
+          "height": 576,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797434885820,
+        "contentHash": "9ae3a294a4973b14fbed95509c1ed69549a532a04902bcb602c513b3d70231d6",
+        "revision": null,
+        "inputFingerprint": "fe26545899300f080d1008e05c22af70448a1d88b226bbe8ed0a95f552e10239",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
   },
   "renders": {
     "latest": {
-      "id": "18107d8b-e2c7-4fde-8340-7b1937bb4091",
-      "completedAt": 1793189709827,
-      "output": "C:\\Users\\aless\\AppData\\Local\\Temp\\claude\\c--Users-aless-Documents-GitHub-didap\\08210ad3-03ac-478f-a51f-ad865a6661e6\\scratchpad\\cruciverba-lab\\out\\hero-mobile.mp4",
+      "id": "8deeb94c-79bc-4eff-9d5d-11197f6de66c",
+      "completedAt": 1797435509030,
+      "output": "/private/tmp/claude-501/s/320982086944/scratchpad/cruciverba/r-hero-mobile.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "d1687e39-26e2-4ea8-8b51-57bab14a1da6"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "d1687e39-26e2-4ea8-8b51-57bab14a1da6"
+    ]
   },
   "pendingArtifactCleanup": []
 }

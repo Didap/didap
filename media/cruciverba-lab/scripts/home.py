@@ -13,13 +13,16 @@
 # pannelli sono chiusi, quindi l'ultimo fotogramma combacia con il primo.
 #
 #   python media/cruciverba-lab/scripts/home.py media/cruciverba-lab/home/index.html 1920 1152
-#   python media/cruciverba-lab/scripts/home.py media/cruciverba-lab/home-mobile/index.html 1080 2340
+#
+# Il video verticale della home (home-mobile) ora lo scrive hero.py: non rigenerarlo da qui.
 import math
 import sys
 
 out = sys.argv[1]
 W, H = int(sys.argv[2]), int(sys.argv[3])
 mobile = H > W   # il telefono è verticale, a tutto schermo
+if mobile:
+    sys.exit("home-mobile lo scrive hero.py: rigenerarlo da qui lo sovrascriverebbe")
 D = 12.0
 ROT = -7
 

@@ -1,9 +1,9 @@
 ---
 title: EVRA
 summary: Importer of bioclimatic pergolas and outdoor structures, with installation handled by independent local professionals.
-did: "We did **everything**: the brand, the site with catalogue and quotes, the network of installers."
+did: "We did **everything**: the brand identity, the site with catalogue and quotes, the network of installers."
 client: EVRA
-role: Brand and platform
+role: Brand identity and platform
 logo: /logos/evra.webp
 url: https://www.evrastore.it
 tags:
@@ -22,7 +22,7 @@ independent professional in their area does the installation.
 
 ## What we did
 
-Everything: the brand, the site with the catalogue,
+Everything: the brand identity, the site with the catalogue,
 product pages with sizes and finishes, quote requests and the reserved
 area. And the side for installers, who sign up with their areas and
 rates and receive requests from nearby customers.

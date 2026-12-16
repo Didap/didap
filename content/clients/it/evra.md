@@ -1,9 +1,9 @@
 ---
 title: EVRA
 summary: Importatore di pergole bioclimatiche e strutture per l'esterno, con l'installazione affidata a professionisti della zona.
-did: "Abbiamo fatto **tutto**: il marchio, il sito con catalogo e preventivi, la rete degli installatori."
+did: "Abbiamo fatto **tutto**: la brand identity, il sito con catalogo e preventivi, la rete degli installatori."
 client: EVRA
-role: Brand e piattaforma
+role: Brand identity e piattaforma
 logo: /logos/evra.webp
 url: https://www.evrastore.it
 tags:
@@ -22,7 +22,7 @@ l'installazione la fa un professionista indipendente della sua zona.
 
 ## Cosa abbiamo fatto
 
-Tutto: il marchio, il sito con il catalogo, le schede
+Tutto: la brand identity, il sito con il catalogo, le schede
 prodotto con misure e finiture, le richieste di preventivo e l'area
 riservata. E la parte per gli installatori, che si iscrivono indicando
 zone e tariffe e ricevono le richieste dei clienti vicini.

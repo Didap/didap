@@ -930,10 +930,49 @@ samp {
   object-fit: contain;
 }
 
-/* Sui video scuri un alone scuro morbido stacca il marchio da quello
-   che gli passa dietro (la rete di Fanta Rainbow) */
-[data-tone='dark'] > .screen-logo img {
-  filter: drop-shadow(0 0 18px rgb(22 20 18 / 0.85)) drop-shadow(0 0 6px rgb(22 20 18 / 0.7));
+/* L'alone carta dietro il marchio (ScreenHero `logoHalo`): un'ellisse
+   sfumata più larga del marchio, che calma il video dietro di lui senza
+   un bordo */
+.screen-logo-halo::before {
+  content: '';
+  position: absolute;
+  inset: -45% -18%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-paper-light) 97%, transparent) 0%,
+    color-mix(in srgb, var(--color-paper-light) 90%, transparent) 50%,
+    color-mix(in srgb, var(--color-paper-light) 55%, transparent) 78%,
+    transparent 100%
+  );
+}
+
+/* L'alone carta dietro la didascalia (ScreenHero `backdrop: 'halo'`): al posto
+   del velo, solo nell'angolo in basso a sinistra dove stanno nome e
+   frase. Un'ellisse sfumata con una sfocatura leggera, che sparisce
+   verso il centro e lascia nitido il resto del video */
+.screen-text-halo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: min(78%, 1400px);
+  height: 62%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 100% 100% at 0% 100%,
+    color-mix(in srgb, var(--color-paper-light) 94%, transparent) 0%,
+    color-mix(in srgb, var(--color-paper-light) 86%, transparent) 38%,
+    color-mix(in srgb, var(--color-paper-light) 50%, transparent) 66%,
+    transparent 100%
+  );
+}
+
+.screen-text-halo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  mask-image: radial-gradient(ellipse 100% 100% at 0% 100%, #000 45%, transparent 85%);
 }
 
 /* I video di testata coprono lo schermo anche in verticale: da telefono

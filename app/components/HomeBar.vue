@@ -10,10 +10,11 @@ import MobileMenu from '~/components/MobileMenu.vue'
 // (testo ink), altrimenti testo carta. `surface` sui video: una
 // sfumatura corta dello stesso tono del velo in basso (carta sui video
 // chiari, ink su quelli scuri) le dà un fondo suo; sui fondi pieni non
-// serve. Didi è la versione adesivo, col contorno carta: regge su ogni
-// fondo senza alone. È quella della nav: DidiGuide la porta via e la
-// rimette qui. Su telefono (sotto `screens`) è Mobile/Header del Figma:
-// il logotipo a sinistra e il burger tondo a destra, ink sul chiaro e
+// serve; `fade` falso la toglie anche sui video col fondo pieno, senza
+// cambiare il colore del pulsante. Didi è la versione adesivo, col
+// contorno carta: regge su ogni fondo senza alone. È quella della nav:
+// DidiGuide la porta via e la rimette qui. Su telefono (sotto `screens`)
+// c'è solo il burger tondo a destra, senza logotipo, ink sul chiaro e
 // carta sullo scuro, col menu che scende dalla barra; Didi sta in basso a
 // sinistra (HomeDock). "Lavoriamo insieme" porta alla chiusura
 // rossa della home (con la corsa di useScreens) e sparisce quando la
@@ -25,9 +26,10 @@ const props = withDefaults(
     shown: boolean
     light: boolean
     surface?: 'light' | 'dark'
+    fade?: boolean
     cta?: boolean
   }>(),
-  { cta: true },
+  { cta: true, fade: true },
 )
 
 const { t } = useI18n()
@@ -64,7 +66,7 @@ watch(() => route.fullPath, () => {
         bg-linear-to-b from-paper-light/94 via-paper-light/75 via-55%
         to-paper-light/0 transition-opacity duration-500
       "
-      :class="surface === 'light' ? 'opacity-100' : 'opacity-0'"
+      :class="fade && surface === 'light' ? 'opacity-100' : 'opacity-0'"
       aria-hidden="true"
     />
     <div
@@ -73,13 +75,16 @@ watch(() => route.fullPath, () => {
         bg-linear-to-b from-ink/80 via-ink/50 via-55% to-ink/0
         transition-opacity duration-500
       "
-      :class="surface === 'dark' ? 'opacity-100' : 'opacity-0'"
+      :class="fade && surface === 'dark' ? 'opacity-100' : 'opacity-0'"
       aria-hidden="true"
     />
 
     <NuxtLink
       :to="localePath('/')"
-      class="block"
+      class="
+        block
+        max-screens:hidden
+      "
       :class="{ invisible: didiAway }"
       aria-label="Didap - home"
       data-didi-link
@@ -117,7 +122,7 @@ watch(() => route.fullPath, () => {
 
     <MobileBurger
       class="
-        -mr-1.5
+        -mr-1.5 ml-auto
         screens:hidden
       "
       :dark="!props.light && !menuOpen"

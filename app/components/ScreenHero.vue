@@ -12,8 +12,12 @@ import ScreenVeil from '~/components/ScreenVeil.vue'
 // del video, la frase e il link li dice Didi nella barra in basso
 // (HomeDock). Nome e frase restano per gli screen reader. `logo`: il
 // marchio del prodotto, sopra il video da telefono (`.screen-logo`).
+// `logoHalo`: un alone carta dietro il marchio (`.screen-logo-halo`).
+// `backdrop`, sotto la didascalia: il velo (`veil`), da desktop un alone
+// carta solo dietro il testo (`halo`, `.screen-text-halo`, per i video
+// chiari) o niente (`none`, per i video col fondo pieno).
 // Va dentro una <section class="screen">.
-defineProps<{
+withDefaults(defineProps<{
   media: MediaSlotData
   title: string
   text: string
@@ -21,7 +25,9 @@ defineProps<{
   as?: 'h1' | 'h2'
   light?: boolean
   logo?: string
-}>()
+  logoHalo?: boolean
+  backdrop?: 'veil' | 'halo' | 'none'
+}>(), { backdrop: 'veil' })
 </script>
 
 <template>
@@ -39,6 +45,7 @@ defineProps<{
     <div
       v-if="logo"
       class="screen-logo"
+      :class="{ 'screen-logo-halo': logoHalo }"
       aria-hidden="true"
     >
       <img
@@ -48,7 +55,15 @@ defineProps<{
         style="--i: 0"
       >
     </div>
-    <ScreenVeil />
+    <ScreenVeil v-if="backdrop === 'veil'" />
+    <div
+      v-else-if="backdrop === 'halo'"
+      class="
+        screen-text-halo
+        max-screens:hidden
+      "
+      aria-hidden="true"
+    />
     <div
       class="
         absolute inset-x-0 bottom-0 z-2 page-x grid max-w-none items-end

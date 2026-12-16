@@ -39,24 +39,34 @@ useSeoMeta({
 // I prodotti a tutto schermo. `light`: il video è chiaro, la barra va
 // in ink (anche da telefono, dove il video è verticale). L'unico invito
 // porta alla scheda. Il marchio del prodotto (`<slug>-wordmark.svg`) sta
-// sopra il video da telefono, che non ce l'ha dentro
+// sopra il video da telefono, se il video non lo forma da sé.
+// `caption`, cosa sta sotto la didascalia: il velo (`veil`, di serie, con
+// la sfumatura sotto la barra), un alone carta solo dietro il testo da
+// desktop (`halo`, coi video chiari e fitti) o niente (`none`, coi fondi
+// pieni); con `halo` e `none` niente sfumatura sotto la barra.
+// `logo`, il marchio da telefono: sopra il video (`overlay`, di serie),
+// sopra con un alone carta (`halo`, se il video gli passa dietro con molti
+// segni) o già nel video (`video`)
 type Featured = {
   key: string
   slug: string
   name: string
   light: boolean
+  caption?: 'veil' | 'halo' | 'none'
+  logo?: 'overlay' | 'halo' | 'video'
 }
 const featured: Featured[] = [
-  { key: 'cityfix', slug: 'cityfix', name: 'CityFix', light: true },
-  { key: 'fanta_rainbow', slug: 'fanta-rainbow', name: 'Fanta Rainbow', light: false },
-  { key: 'helllo', slug: 'helllo', name: 'Helllo', light: true },
-  { key: 'cruciverba_lab', slug: 'cruciverba-lab', name: 'Cruciverba Lab', light: true },
+  { key: 'cityfix', slug: 'cityfix', name: 'CityFix', light: true, caption: 'halo', logo: 'halo' },
+  { key: 'fanta_rainbow', slug: 'fanta-rainbow', name: 'Fanta Rainbow', light: false, logo: 'video' },
+  { key: 'helllo', slug: 'helllo', name: 'Helllo', light: true, caption: 'none' },
+  { key: 'cruciverba_lab', slug: 'cruciverba-lab', name: 'Cruciverba Lab', light: true, caption: 'none', logo: 'video' },
 ]
 
 // Da desktop i video `hero`, gli stessi delle schede prodotto, col
 // marchio dentro. Da telefono i video verticali della home
-// (media/<slug>/home-mobile): senza il marchio, che il sito mette sopra
-// (ScreenHero), e con i bordi liberi per la barra e la nuvoletta di Didi
+// (media/<slug>/home-mobile), coi bordi liberi per la barra e la
+// nuvoletta di Didi: il marchio lo mette sopra il sito (ScreenHero),
+// tranne dove il video lo forma da sé (`logo: 'video'`)
 const hero = (slug: string) => ({
   src: `/covers/${slug}-hero.mp4`,
   poster: `/covers/${slug}-hero-poster.webp`,
@@ -142,12 +152,15 @@ const dockSay = computed<Say | undefined>(() => dockProduct.value
   ? { title: '', line: t(`home.products.${dockProduct.value.key}.desc`) }
   : pickedSay.value ?? screens.value[active.value]?.say)
 
-// La sfumatura della barra, solo sui video
+// La sfumatura della barra, solo sui video e solo col velo sotto la
+// didascalia. `surface` dice anche il colore del pulsante, `fade` solo se
+// la sfumatura si vede
 const surface = computed(() => {
   const s = screens.value[active.value]
   if (!s?.product) return undefined
   return s.light ? 'light' : 'dark'
 })
+const fade = computed(() => (screens.value[active.value]?.product?.caption ?? 'veil') === 'veil')
 
 const [taglineStart, taglineEnd] = t('home.hero_tagline').split('\n')
 
@@ -208,6 +221,7 @@ watch(active, (now, before) => {
       :shown="active > 0"
       :light="screens[active]?.light ?? true"
       :surface="surface"
+      :fade="fade"
       :cta="active !== screens.length - 1"
     />
 
@@ -315,7 +329,9 @@ watch(active, (now, before) => {
         :text="t(`home.products.${p.key}.desc`)"
         :title-id="`${p.slug}-name`"
         :light="p.light"
-        :logo="`/covers/${p.slug}-wordmark.svg`"
+        :backdrop="p.caption"
+        :logo="p.logo === 'video' ? undefined : `/covers/${p.slug}-wordmark.svg`"
+        :logo-halo="p.logo === 'halo'"
       >
         <DidapButton
           :to="localePath(`/work/${p.slug}`)"

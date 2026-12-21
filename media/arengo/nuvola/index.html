@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<!-- Arengo, la nuvola di parole sullo schermo della sala (triple, 822x1080, 11 s, in loop).
+     Le parole arrivano dai telefoni e crescono con le risposte, a scatti di 0,3 s come il
+     server; la più detta diventa gialla. Alla fine la nuvola si svuota. -->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=822, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/arengo.css" />
+<style>
+html, body { width: 822px; height: 1080px; overflow: hidden; background: var(--ink); }
+#root { position: absolute; inset: 0; background: var(--ink); color: #fff; }
+h1 { position: absolute; left: 64px; top: 104px; font-size: 64px; font-weight: 800; line-height: 1.08; letter-spacing: -.01em; }
+.cloud { position: absolute; left: 40px; right: 40px; top: 330px; height: 480px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; column-gap: 26px; row-gap: 6px; }
+.cloud span { font-weight: 800; line-height: 1.05; white-space: nowrap; display: none; }
+.cloud span.top { color: var(--sun); }
+.foot { position: absolute; left: 64px; bottom: 64px; }
+.foot div { font-size: 28px; }
+.foot b { font-size: 44px; font-weight: 800; color: var(--sun); letter-spacing: .02em; }
+.votes { position: absolute; right: 64px; bottom: 64px; text-align: right; }
+.votes b { display: block; font-size: 64px; font-weight: 800; line-height: 1; }
+.votes span { font-size: 28px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="822" data-height="1080">
+<div id="stage" class="clip" data-start="0" data-duration="11" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap>
+  <h1>Il quartiere<br />in una parola</h1>
+  <div class="cloud" id="cloud">
+    <span id="w0">Scuole</span><span id="w1">Mercato</span><span id="w2">Famiglie</span><span id="w3">Verde</span><span id="w4">Casa</span><span id="w5">Biciclette</span><span id="w6">Rumore</span><span id="w7">Piazza</span><span id="w8">Alberi</span>
+  </div>
+  <div class="foot"><div>Entra con il codice</div><b>287 198</b></div>
+  <div class="votes"><b id="tot">0</b><span>risposte</span></div>
+</div>
+</div>
+<script>
+// Le risposte finali di ogni parola e quando arriva la prima
+const W = [[6, 1.6], [5, 1.0], [12, 0.7], [24, 0.5], [14, 1.3], [7, 2.2], [4, 2.8], [9, 1.9], [5, 3.2]]
+const T1 = 8.0, STEP = 0.3
+const MAX = 24
+const at = (k, t) => {
+  const [n, t0] = W[k]
+  if (t < t0) return 0
+  const p = Math.min(1, (Math.floor((t - t0) / STEP) * STEP) / (T1 - t0))
+  return Math.max(1, Math.round(n * (1 - (1 - p) ** 1.6)))
+}
+const size = c => 30 + 74 * Math.sqrt(c / MAX)
+const $ = id => document.getElementById(id)
+function render(t) {
+  // Dopo la dissolvenza finale la nuvola è già vuota
+  const tt = t >= 10.4 ? 0 : t
+  let tot = 0, best = -1, bestC = 0
+  W.forEach((_, k) => { const c = at(k, tt); tot += c; if (c > bestC) { bestC = c; best = k } })
+  W.forEach((_, k) => {
+    const el = $('w' + k)
+    const c = at(k, tt), cPrev = at(k, tt - 0.25)
+    el.style.display = c ? 'block' : 'none'
+    // la parola cresce in 0,25 s verso la misura nuova
+    const u = Math.min(1, ((tt - W[k][1]) % STEP) / 0.25)
+    const s = size(cPrev) + (size(c) - size(cPrev)) * (1 - (1 - u) ** 3)
+    el.style.fontSize = (cPrev ? s : size(c)).toFixed(1) + 'px'
+    el.classList.toggle('top', k === best && tt > 2)
+    // appena arriva, una parola compare con un piccolo salto
+    const born = Math.min(1, (tt - W[k][1]) / 0.35)
+    el.style.opacity = Math.min(1, born * 1.5).toFixed(3)
+    el.style.transform = `scale(${(0.7 + 0.3 * (1 - (1 - born) ** 3)).toFixed(3)})`
+  })
+  $('tot').textContent = tot
+}
+const state = { t: 0 }
+const tl = gsap.timeline({ paused: true })
+tl.to(state, { t: 11, duration: 11, ease: 'none', onUpdate: () => render(state.t) }, 0)
+tl.to('#cloud', { opacity: 0, scale: 0.96, duration: 0.5, ease: 'power2.in' }, 9.8)
+tl.set('#cloud', { opacity: 1, scale: 1 }, 10.4)
+render(0)
+window.__timelines = window.__timelines || {}
+window.__timelines['main'] = tl
+</script>
+</body>
+</html>

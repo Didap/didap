@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<!-- Generato da media/arengo/sync.mjs da domande/index.html: non modificare qui. -->
+<!-- Arengo, le domande del pubblico (feature[0], 1696x1520, 12 s, in loop), nel tema chiaro.
+     Le domande ricevono sostegni e si riordinano da sole, ne arriva una nuova dal fondo; la più
+     sostenuta finisce sullo schermo della sala. Alla fine si torna alla lista di partenza.
+     domande-mobile è lo stesso clip in verticale: cambia solo lo stile (#root.v). -->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/arengo.css" />
+<style>
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--mist); }
+#root { position: absolute; inset: 0; background: var(--mist); color: var(--ink); overflow: hidden; --row: 214; }
+.head { position: absolute; left: 110px; right: 110px; top: 118px; }
+.head h1 { font-size: 76px; font-weight: 800; letter-spacing: -.01em; line-height: 1.05; }
+.head p { margin-top: 18px; font-size: 34px; color: var(--soft); display: flex; align-items: center; gap: 14px; }
+.live { width: 16px; height: 16px; border-radius: 50%; background: var(--ok); }
+.list { position: absolute; left: 110px; right: 110px; top: 330px; }
+.card { position: absolute; left: 0; right: 0; height: 190px; border-radius: 20px; background: #fff; border: 2px solid var(--line); box-shadow: 0 1px 2px rgb(21 22 46 / .05), 0 10px 26px -14px rgb(21 22 46 / .25); }
+.card .glow { position: absolute; inset: -2px; border-radius: 20px; border: 6px solid var(--sun); opacity: 0; }
+.card .tx { position: absolute; left: 44px; right: 220px; top: 40px; font-size: 46px; font-weight: 700; line-height: 1.15; }
+.card .meta { position: absolute; left: 44px; bottom: 36px; font-size: 30px; color: var(--soft); display: flex; gap: 16px; align-items: center; }
+.card .meta em { font-style: normal; font-size: 26px; font-weight: 700; padding: 4px 14px; border-radius: 99px; }
+.card .meta em.new { background: var(--blue-wash); color: var(--blue-deep); }
+.card .meta em.on { background: var(--sun); color: var(--ink); opacity: 0; }
+.up { position: absolute; right: 36px; top: 34px; width: 140px; height: 120px; border-radius: 16px; border: 2px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #fff; }
+.up svg { width: 30px; height: 26px; display: block; }
+.up b { font-size: 44px; font-weight: 800; line-height: 1; }
+.up i { position: absolute; inset: -2px; border-radius: 16px; border: 3px solid var(--blue); background: rgb(43 61 219 / .08); opacity: 0; }
+
+/* Verticale (domande-mobile, 1080x1920) */
+#root.v { --row: 262; }
+#root.v .head { left: 64px; right: 64px; top: 120px; }
+#root.v .head h1 { font-size: 72px; }
+#root.v .head p { font-size: 32px; }
+#root.v .list { left: 64px; right: 64px; top: 380px; }
+#root.v .card { height: 238px; }
+#root.v .card .tx { left: 36px; right: 180px; top: 34px; font-size: 42px; }
+#root.v .card .meta { left: 36px; bottom: 30px; font-size: 28px; }
+#root.v .up { right: 28px; top: 50%; margin-top: -64px; width: 124px; height: 128px; }
+</style>
+</head>
+<body>
+<div id="root" class="v" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920">
+<div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+  <div class="head">
+    <h1>Domande del pubblico</h1>
+    <p><span class="live" id="live"></span>In sala · le più sostenute salgono in cima</p>
+  </div>
+  <div class="list" id="list">
+    <div class="card" id="q0"><div class="glow"></div><div class="tx">Quando partono i lavori?</div><div class="meta"><span>Anonimo</span></div><div class="up"><i></i><svg viewBox="0 0 30 26"><path d="M15 2 L28 24 H2 Z" fill="#15162e"/></svg><b>0</b></div></div>
+    <div class="card" id="q1"><div class="glow"></div><div class="tx">Ci saranno posti per le biciclette?</div><div class="meta"><span>Marco</span><em class="on">Sullo schermo</em></div><div class="up"><i></i><svg viewBox="0 0 30 26"><path d="M15 2 L28 24 H2 Z" fill="#15162e"/></svg><b>0</b></div></div>
+    <div class="card" id="q2"><div class="glow"></div><div class="tx">Chi si occupa della manutenzione?</div><div class="meta"><span>Anonimo</span></div><div class="up"><i></i><svg viewBox="0 0 30 26"><path d="M15 2 L28 24 H2 Z" fill="#15162e"/></svg><b>0</b></div></div>
+    <div class="card" id="q3"><div class="glow"></div><div class="tx">La piazza resterà aperta alle auto?</div><div class="meta"><span>Lucia</span></div><div class="up"><i></i><svg viewBox="0 0 30 26"><path d="M15 2 L28 24 H2 Z" fill="#15162e"/></svg><b>0</b></div></div>
+    <div class="card" id="q4"><div class="glow"></div><div class="tx">Si potrà votare anche da casa?</div><div class="meta"><span>Anonimo</span><em class="new">Nuova</em></div><div class="up"><i></i><svg viewBox="0 0 30 26"><path d="M15 2 L28 24 H2 Z" fill="#15162e"/></svg><b>0</b></div></div>
+  </div>
+</div>
+</div>
+<script>
+const W = 1080, H = 1920
+const root = document.getElementById('root')
+const ROW = parseFloat(getComputedStyle(root).getPropertyValue('--row'))
+// Ogni domanda: sostegni all'inizio, alla fine, fra quando e quando arrivano, quando compare
+const Q = [
+  { from: 12, to: 27, t0: 0.6, t1: 9.0, at: 0 },
+  { from: 9, to: 46, t0: 0.8, t1: 8.0, at: 0 },
+  { from: 7, to: 15, t0: 1.5, t1: 9.0, at: 0 },
+  { from: 4, to: 24, t0: 1.2, t1: 8.6, at: 0 },
+  { from: 0, to: 19, t0: 2.6, t1: 8.8, at: 2.1 },
+]
+// I tempi dei singoli sostegni, con un seme: sempre uguali
+let seed = 31
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296)
+for (const q of Q) {
+  const n = q.to - q.from
+  q.ticks = Array.from({ length: n }, (_, i) => q.t0 + (q.t1 - q.t0) * ((i + 0.2 + rnd() * 0.6) / n) ** 1.15)
+}
+const countAt = (q, t) => q.from + q.ticks.filter(x => x <= t).length
+// La posizione di ogni domanda: il posto nella classifica, raggiunto con una molla smorzata
+const order = t => Q.map((q, i) => [i, countAt(q, t), q.at <= t])
+  .filter(r => r[2]).sort((a, b) => b[1] - a[1] || a[0] - b[0]).map(r => r[0])
+const DT = 1 / 60
+function positions(t) {
+  const y = Q.map((_, i) => i * ROW), v = Q.map(() => 0)
+  for (let s = 0; s <= t; s += DT) {
+    const o = order(s)
+    Q.forEach((q, i) => {
+      const r = o.indexOf(i)
+      const target = (r < 0 ? 4 : r) * ROW
+      v[i] += ((target - y[i]) * 140 - v[i] * 22) * DT
+      y[i] += v[i] * DT
+    })
+  }
+  return y
+}
+const cards = Q.map((_, i) => document.getElementById('q' + i))
+function render(t) {
+  // Dopo la dissolvenza finale la lista è già quella di partenza
+  const tt = t >= 11.55 ? 0 : t
+  const y = positions(tt)
+  Q.forEach((q, i) => {
+    const c = cards[i]
+    c.style.transform = `translateY(${y[i].toFixed(1)}px)`
+    c.querySelector('.up b').textContent = countAt(q, tt)
+    // Il bottone si accende per un attimo a ogni sostegno
+    const last = q.ticks.filter(x => x <= tt).pop()
+    const k = last === undefined ? 1 : Math.min(1, (tt - last) / 0.35)
+    c.querySelector('.up i').style.opacity = (1 - k).toFixed(3)
+    c.querySelector('.up').style.transform = `scale(${(1 + 0.06 * (1 - k)).toFixed(3)})`
+    c.style.zIndex = String(10 - Math.round(y[i] / ROW))
+  })
+}
+const state = { t: 0 }
+const tl = gsap.timeline({ paused: true })
+tl.to(state, { t: 12, duration: 12, ease: 'none', onUpdate: () => render(state.t) }, 0)
+// Il punto verde di «in sala» batte
+for (let i = 0; i < 10; i++) tl.fromTo('#live', { boxShadow: '0 0 0 0 rgba(26,127,75,.55)' }, { boxShadow: '0 0 0 16px rgba(26,127,75,0)', duration: 1, ease: 'power2.out', immediateRender: false }, 0.2 + i * 1.15)
+// La nuova domanda entra dal fondo
+tl.fromTo('#q4', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out', immediateRender: false }, 2.1)
+tl.to('#q4 .new', { opacity: 0, duration: 0.3 }, 7.0)
+// La più sostenuta va sullo schermo della sala
+tl.to('#q1 .glow', { opacity: 1, duration: 0.35 }, 9.4)
+tl.fromTo('#q1 .on', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2.5)', immediateRender: false }, 9.5)
+tl.to('#q1', { scale: 1.02, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' }, 9.4)
+// E si ricomincia
+tl.to('#list', { opacity: 0, duration: 0.45, ease: 'power2.in' }, 11.05)
+tl.set(['#q1 .glow', '#q1 .on'], { opacity: 0 }, 11.55)
+tl.set('#q4', { opacity: 0 }, 11.55)
+tl.set('#q4 .new', { opacity: 1 }, 11.55)
+tl.to('#list', { opacity: 1, duration: 0.4, ease: 'power2.out' }, 11.6)
+gsap.set('#q4', { opacity: 0 })
+render(0)
+window.__timelines = window.__timelines || {}
+window.__timelines['main'] = tl
+</script>
+</body>
+</html>

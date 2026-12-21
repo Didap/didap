@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<!-- Arengo, lo schermo del telefono per voto-telefono (1080x2330, 12 s, in loop): la pagina
+     /e/codice del prodotto (misurata a 390 px e ingrandita). Si sceglie Verde e parchi, si
+     invia, arrivano i risultati con il proprio voto segnato e i numeri salgono mentre vota la
+     sala; poi un cuore dalla barra delle reazioni. Alla fine si torna alla domanda. -->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=2330" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/arengo.css" />
+<style>
+html, body { width: 1080px; height: 2330px; overflow: hidden; background: #fff; }
+#root { position: relative; width: 100%; height: 100%; background: #fff; }
+.ev { left: 20px; top: 80px; font-size: 15px; color: var(--soft); }
+.h { left: 20px; right: 20px; top: 180px; font-size: 27px; font-weight: 800; line-height: 1.15; }
+.hint { left: 20px; top: 262px; font-size: 15px; color: var(--soft); }
+.opt { position: absolute; left: 20px; right: 20px; height: 58px; border-radius: 10px; border: 1.5px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 17px; background: #fff; }
+.opt .r { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #8a8da8; position: relative; flex: none; }
+.opt .r i { position: absolute; inset: 3.5px; border-radius: 50%; background: var(--blue); transform: scale(0); }
+.sel { position: absolute; inset: -1.5px; border-radius: 10px; border: 2.5px solid var(--blue); background: var(--blue-wash); opacity: 0; }
+.opt span { position: relative; }
+.ok { left: 20px; top: 262px; font-size: 17px; font-weight: 800; }
+.res { position: absolute; left: 20px; right: 20px; height: 62px; }
+.res .l { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.res .l em { font-style: normal; font-size: 12px; font-weight: 700; background: var(--ink); color: #fff; border-radius: 99px; padding: 3px 9px; }
+.res .n { position: absolute; right: 0; top: 0; font-size: 16px; }
+.res .n b { font-weight: 800; }
+.res .n i { font-style: normal; color: var(--soft); }
+.res .tr { position: absolute; left: 0; right: 0; top: 28px; height: 12px; border-radius: 4px; background: var(--mist); overflow: hidden; }
+.res .fi { position: absolute; inset: 0; border-radius: 4px; background: var(--blue); transform-origin: 0 50%; transform: scaleX(0); }
+.tot { left: 20px; top: 548px; font-size: 16px; color: var(--soft); }
+.chg { position: absolute; left: 20px; top: 584px; height: 48px; padding: 0 22px; border-radius: 10px; border: 1.5px solid var(--line); font-weight: 700; font-size: 16px; display: grid; place-items: center; }
+.rxbar { position: absolute; left: 0; right: 0; top: 706px; bottom: 0; border-top: 1px solid var(--line); display: flex; justify-content: center; align-items: center; gap: 10px; background: #fff; }
+.rxbar b { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 22px; font-weight: 400; }
+.heart { position: absolute; font-size: 24px; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="2330">
+<div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+  <div class="status"><span>9:41</span><span class="bars"><i style="height: 11px"></i><i style="height: 17px"></i><i style="height: 22px"></i><i style="height: 28px"></i></span></div>
+  <div class="page">
+    <div class="bar-top"><img src="assets/logo-bianco.svg" alt="Arengo" /><span class="code">287 198</span></div>
+    <div class="a ev">Assemblea di quartiere</div>
+    <div class="tabs" style="top:108px"><b class="on">Vota</b><b>Domande (3)</b></div>
+    <div class="a h">Cosa viene prima<br />nel quartiere?</div>
+    <div id="vota">
+      <div class="a hint">Scegli una risposta</div>
+      <div class="opt" style="top:292px"><div class="r"></div><span>Strade e marciapiedi</span></div>
+      <div class="opt" style="top:359px"><div class="sel" id="sel"></div><div class="r"><i id="radio"></i></div><span>Verde e parchi</span></div>
+      <div class="opt" style="top:426px"><div class="r"></div><span>Autobus più frequenti</span></div>
+      <div class="opt" style="top:493px"><div class="r"></div><span>Scuole</span></div>
+      <div class="btn" id="invia" style="left:20px;right:20px;top:574px">Invia il voto</div>
+    </div>
+    <div id="risultati" style="opacity:0">
+      <div class="a ok">Voto registrato.</div>
+      <div class="res" style="top:300px"><div class="l">Strade e marciapiedi</div><div class="n"><b id="p0">0%</b> <i>· <span id="c0">0</span></i></div><div class="tr"><div class="fi" id="f0"></div></div></div>
+      <div class="res" style="top:362px"><div class="l">Verde e parchi <em>il tuo voto</em></div><div class="n"><b id="p1">0%</b> <i>· <span id="c1">0</span></i></div><div class="tr"><div class="fi" id="f1"></div></div></div>
+      <div class="res" style="top:424px"><div class="l">Autobus più frequenti</div><div class="n"><b id="p2">0%</b> <i>· <span id="c2">0</span></i></div><div class="tr"><div class="fi" id="f2"></div></div></div>
+      <div class="res" style="top:486px"><div class="l">Scuole</div><div class="n"><b id="p3">0%</b> <i>· <span id="c3">0</span></i></div><div class="tr"><div class="fi" id="f3"></div></div></div>
+      <div class="a tot"><span id="tot">0</span> voti</div>
+      <div class="chg">Cambia il voto</div>
+    </div>
+    <div class="rxbar"><b>👏</b><b id="cuore">❤️</b><b>😄</b><b>😮</b><b>👍</b></div>
+    <div class="heart" id="h0" style="left:157px;top:712px">❤️</div>
+    <div class="heart" id="h1" style="left:167px;top:712px">❤️</div>
+    <div class="heart" id="h2" style="left:150px;top:712px">❤️</div>
+    <div class="tap" id="tap1" style="left:120px;top:388px"></div>
+    <div class="tap" id="tap2" style="left:195px;top:600px"></div>
+    <div class="tap" id="tap3" style="left:170px;top:731px"></div>
+  </div>
+  <div class="home"></div>
+</div>
+</div>
+<script>
+// I voti: quando si vota la sala è a 9, poi arrivano gli altri a scatti di 0,3 s
+const START = [1, 5, 2, 1], FINAL = [14, 72, 28, 14]
+const T0 = 3.4, T1 = 9.6, STEP = 0.3
+const steps = Math.round((T1 - T0) / STEP)
+const shape = [p => p ** 1.2, p => 1 - (1 - p) ** 1.7, p => p, p => p ** 1.4]
+const countsAt = k => {
+  const p = Math.min(1, Math.max(0, k / steps))
+  return FINAL.map((f, i) => START[i] + Math.round((f - START[i]) * shape[i](p)))
+}
+const ease = x => 1 - (1 - x) ** 3
+const $ = id => document.getElementById(id)
+function render(t) {
+  const k = Math.max(0, Math.floor((t - T0) / STEP))
+  const now = countsAt(k), before = countsAt(k - 1)
+  const tot = now.reduce((a, b) => a + b, 0), totB = before.reduce((a, b) => a + b, 0)
+  // Le barre partono da zero quando appaiono i risultati, poi seguono i voti
+  const grow = ease(Math.min(1, Math.max(0, (t - 3.15) / 0.6)))
+  const u = t < T0 ? 0 : ease(Math.min(1, ((t - T0) - k * STEP) / 0.25))
+  for (let i = 0; i < 4; i++) {
+    $('c' + i).textContent = now[i]
+    $('p' + i).textContent = Math.round(now[i] / tot * 100) + '%'
+    const a = before[i] / totB, b = now[i] / tot
+    $('f' + i).style.transform = `scaleX(${((a + (b - a) * u) * grow).toFixed(4)})`
+  }
+  $('tot').textContent = tot
+}
+const state = { t: 0 }
+const tl = gsap.timeline({ paused: true })
+tl.to(state, { t: 12, duration: 12, ease: 'none', onUpdate: () => render(state.t) }, 0)
+
+const tap = (id, at) => {
+  tl.fromTo(id, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.8, duration: 0.22, ease: 'power2.out', immediateRender: false }, at)
+  tl.to(id, { opacity: 0, scale: 1.3, duration: 0.3, ease: 'power1.out' }, at + 0.24)
+}
+// Si sceglie Verde e parchi
+tap('#tap1', 1.2)
+tl.to('#sel', { opacity: 1, duration: 0.2 }, 1.35)
+tl.to('#radio', { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 1.35)
+// Si invia
+tap('#tap2', 2.3)
+tl.to('#invia', { scale: 0.97, background: '#1f2db0', duration: 0.12, yoyo: true, repeat: 1 }, 2.42)
+tl.to('#vota', { opacity: 0, y: -10, duration: 0.3, ease: 'power2.in' }, 2.75)
+tl.fromTo('#risultati', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: false }, 3.05)
+// Un cuore
+tap('#tap3', 7.6)
+tl.to('#cuore', { scale: 1.2, duration: 0.12, yoyo: true, repeat: 1 }, 7.72)
+;[0, 1, 2].forEach(i => {
+  const at = 7.8 + i * 0.18
+  tl.fromTo('#h' + i, { opacity: 0, y: 0, x: 0, scale: 0.6 }, { opacity: 1, y: -170 - i * 30, x: (i - 1) * 22, scale: 1.1, duration: 1.2, ease: 'power1.out', immediateRender: false }, at)
+  tl.to('#h' + i, { opacity: 0, duration: 0.4 }, at + 0.85)
+})
+// Si torna alla domanda
+tl.to('#risultati', { opacity: 0, duration: 0.4, ease: 'power2.in' }, 11.0)
+tl.set('#sel', { opacity: 0 }, 11.4)
+tl.set('#radio', { scale: 0 }, 11.4)
+tl.fromTo('#vota', { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out', immediateRender: false }, 11.45)
+render(0)
+window.__timelines = window.__timelines || {}
+window.__timelines['main'] = tl
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<!-- Arengo, testata della scheda (1920x1152, 10 s, in loop). La A si compone con le sue due
+     frecce, la voce che sale e la risposta che scende, poi arriva la parola; intorno nasce la
+     nuvola di parole di un'assemblea di quartiere, con Verde che cresce più di tutte. Alla fine
+     tutto se ne va e il loop riparte dall'inchiostro vuoto. -->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1152" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/arengo.css" />
+<style>
+html, body { width: 1920px; height: 1152px; overflow: hidden; background: var(--ink); }
+#root { position: absolute; inset: 0; background: var(--ink); color: #fff; }
+.logo { position: absolute; left: 580px; top: 353px; width: 760px; height: 216.13px; }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.w { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 700; line-height: 1; }
+.w span { display: block; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1152">
+<div id="stage" class="clip" data-start="0" data-duration="10" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap>
+  <div class="logo" id="logo">
+    <img id="su" src="assets/logo-su.svg" alt="" />
+    <img id="giu" src="assets/logo-giu.svg" alt="" />
+    <img id="rengo" src="assets/logo-rengo.svg" alt="" />
+  </div>
+  <div class="w" style="left:960px;top:735px;font-size:150px;color:var(--sun)"><span id="w0">Verde</span></div>
+  <div class="w" style="left:420px;top:300px;font-size:64px"><span id="w1">Piazza</span></div>
+  <div class="w" style="left:1500px;top:285px;font-size:56px;color:#c9cbe0"><span id="w2">Luce</span></div>
+  <div class="w" style="left:1560px;top:525px;font-size:72px"><span id="w3">Panchine</span></div>
+  <div class="w" style="left:330px;top:560px;font-size:60px;color:#c9cbe0"><span id="w4">Biciclette</span></div>
+  <div class="w" style="left:640px;top:880px;font-size:52px"><span id="w5">Mercato</span></div>
+  <div class="w" style="left:1320px;top:880px;font-size:48px;color:#c9cbe0"><span id="w6">Silenzio</span></div>
+  <div class="w" style="left:1240px;top:205px;font-size:58px"><span id="w7">Alberi</span></div>
+  <div class="w" style="left:1690px;top:735px;font-size:44px;color:#c9cbe0"><span id="w8">Scuole</span></div>
+  <div class="w" style="left:240px;top:810px;font-size:40px"><span id="w9">Fontane</span></div>
+  <div class="w" style="left:690px;top:205px;font-size:46px;color:#c9cbe0"><span id="w10">Musica</span></div>
+</div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true })
+
+// La A: la freccia che sale arriva dal basso, quella che scende dall'alto
+tl.fromTo('#su', { y: 150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.3)
+tl.fromTo('#giu', { y: -150, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.55)
+tl.fromTo('#logo', { scale: 1 }, { scale: 1.03, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }, 1.3)
+// La parola si scopre da sinistra
+tl.fromTo('#rengo', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power2.inOut' }, 1.15)
+
+// Le parole arrivano una dopo l'altra e crescono a ogni voto: [id, quando arriva, da che scala, scatti]
+const words = [
+  ['w0', 2.0, 0.35, [[3.1, 0.55], [4.2, 0.72], [5.3, 0.86], [6.4, 1]]],
+  ['w1', 2.25, 0.55, [[4.0, 0.8], [5.8, 1]]],
+  ['w2', 2.5, 0.6, [[4.6, 1]]],
+  ['w3', 2.7, 0.5, [[3.8, 0.75], [5.5, 1]]],
+  ['w4', 2.95, 0.55, [[4.9, 0.8], [6.1, 1]]],
+  ['w5', 3.2, 0.6, [[5.1, 1]]],
+  ['w6', 3.45, 0.7, [[5.9, 1]]],
+  ['w7', 3.65, 0.6, [[4.8, 0.8], [6.7, 1]]],
+  ['w8', 3.9, 0.7, [[6.0, 1]]],
+  ['w9', 4.15, 0.7, [[6.3, 1]]],
+  ['w10', 4.35, 0.65, [[5.6, 1]]],
+]
+for (const [id, at, from, steps] of words) {
+  tl.fromTo('#' + id, { opacity: 0, scale: from * 0.6 }, { opacity: 1, scale: from, duration: 0.45, ease: 'back.out(2.2)' }, at)
+  for (const [t, s] of steps) tl.to('#' + id, { scale: s, duration: 0.35, ease: 'back.out(2.5)' }, t)
+}
+
+// Tutto se ne va: prima le parole, poi il marchio
+words.forEach(([id], i) => {
+  tl.to('#' + id, { opacity: 0, y: -24, duration: 0.45, ease: 'power2.in' }, 8.4 + i * 0.04)
+})
+tl.to('#logo', { opacity: 0, scale: 0.96, duration: 0.5, ease: 'power2.in' }, 9.0)
+tl.set({}, {}, 10)
+
+window.__timelines = window.__timelines || {}
+window.__timelines['main'] = tl
+</script>
+</body>
+</html>

@@ -36,7 +36,7 @@ features:
     - name: Colloquio dalla chat
       desc: Si fissa in due tocchi, in videochiamata o in sede.
 model: "Per chi cerca la prima occasione, anche senza esperienza, e per le aziende che vogliono conoscere le persone prima dei documenti. Diamo del tu a tutti, una cosa per volta."
-next: fanta-rainbow
+next: arengo
 media:
   pair:
     - src: /covers/helllo-logo.svg

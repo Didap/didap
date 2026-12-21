@@ -241,6 +241,35 @@ schermi: si rilancia `parti.mjs` dopo averli renderizzati. Poster: 8.5 s `scopri
 9.8 `conversazione`, 10 `conversazione-mobile`, 9.6 i due profili, 3.8 `palette`, 6.5
 `social`, 8.5 `store`.
 
+## Arengo
+
+Le schermate rifanno quelle del prodotto (repo `arengo`, le immagini in `docs/brief/img/` e i
+colori di `apps/web/app/assets/css/main.css`) col marchio nuovo a frecce. Il kit comune sta in
+`media/arengo/kit/`: `arengo.css` (colori, barra di stato, pagina del telefono a 390 px
+ingrandita x2.769), Atkinson Hyperlegible Next (licenza OFL in `kit/fonts/`) e i loghi, anche
+divisi nelle due frecce e nella parola per l'hero. Prima del check:
+
+    node media/arengo/sync.mjs
+
+copia il kit negli `assets/` dei clip e scrive `schermo-mobile` e `domande-mobile` dai clip
+larghi: stesso file, con le misure del telefono e la classe `v` sulla radice, che cambia solo
+lo stile. Le versioni da telefono si modificano nel clip largo, mai a mano.
+
+- `hero` (1920x1152, 10 s): le due frecce si incastrano nella A, si scopre la parola e intorno
+  nasce la nuvola di un'assemblea di quartiere. `hero-mobile` è lo stesso render ridotto con
+  `-vf scale=960:576:flags=lanczos`. Poster 7 s.
+- `voto-telefono` (pair, schermo `voto-schermo`) e `segno-telefono` (feature[1], schermo
+  `segno-schermo`): monta.mjs con `--ombra "rgba(21, 22, 46, 0.30)" --durata 12 --sfondo
+  "#f3f4fa"`. Poster 5.5 s e 9 s.
+- `schermo` (wide) e `schermo-mobile` (1080x1350 ridotto a 810x1012): lo schermo della sala,
+  ingresso col QR e poi i risultati a scatti di 0,3 s come il server. Poster 9.5 s.
+- `domande` (feature[0]) e `domande-mobile` (1080x1920 ridotto a 810x1440): le domande che si
+  riordinano per sostegni, posizioni calcolate da una molla a ogni fotogramma. Poster 10 s.
+- `nuvola`, `quiz`, `bilancio` (triple). Poster 8.5 s, 6 s e 7 s.
+
+I QR, i coriandoli, i segni sulla mappa e i tempi dei sostegni vengono da generatori con seme:
+ogni render è uguale. Gli emoji delle reazioni sono quelli di sistema di Chrome.
+
 ## Da fare
 
 - CityFix: i dati della mappa dell'hero vengono da OpenStreetMap ma nel clip non c'è il credito.
@@ -252,4 +281,6 @@ schermi: si rilancia `parti.mjs` dopo averli renderizzati. Poster: 8.5 s `scopri
   l'account), e «Bella!» per le parole di 6 e 7 lettere è una supposizione.
 - Helllo: Marta, i messaggi della chat e gli orari del colloquio sono inventati; la foto del
   progetto di Luca è la sua foto, il Figma aveva un segnaposto.
+- Arengo: il codice 287 198, i nomi, le domande e i numeri sono inventati; il QR è finto.
+  Mancano gli sfondi della home (`arengo-home*.mp4`) e lo schermo in home.
 - Rivedere ogni clip sulla pagina (http://localhost:3000/work/<slug>) prima del merge.

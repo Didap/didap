@@ -36,7 +36,7 @@ features:
     - name: Interview from the chat
       desc: Booked in two taps, on a video call or in person.
 model: "For people looking for their first chance, even without experience, and for companies that want to meet people before their paperwork. Friendly with everyone, one thing at a time."
-next: fanta-rainbow
+next: arengo
 media:
   pair:
     - src: /covers/helllo-logo.svg

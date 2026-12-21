@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<!-- Arengo, il podio del quiz sullo schermo della sala (triple, 822x1080, 11 s, in loop). I tre
+     gradini salgono uno alla volta, terzo, secondo e primo, con i nomi e i punti che contano;
+     al primo partono i coriandoli. Alla fine il podio scende e il loop riparte vuoto. -->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=822, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/arengo.css" />
+<style>
+html, body { width: 822px; height: 1080px; overflow: hidden; background: var(--ink); }
+#root { position: absolute; inset: 0; background: var(--ink); color: #fff; overflow: hidden; }
+.lbl { position: absolute; left: 64px; top: 104px; font-size: 28px; color: #a4a6bd; letter-spacing: .04em; }
+h1 { position: absolute; left: 64px; top: 146px; font-size: 64px; font-weight: 800; letter-spacing: -.01em; }
+.col { position: absolute; bottom: 0; width: 220px; }
+.step { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 16px 16px 0 0; display: flex; justify-content: center; padding-top: 22px; font-size: 76px; font-weight: 800; }
+.who { position: absolute; left: 0; right: 0; text-align: center; }
+.av { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-size: 44px; font-weight: 800; color: var(--ink); }
+.who .nm { font-size: 34px; font-weight: 700; }
+.who .pt { font-size: 30px; color: #c9cbe0; margin-top: 4px; }
+.cf { position: absolute; top: -40px; width: 14px; height: 22px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="822" data-height="1080">
+<div id="stage" class="clip" data-start="0" data-duration="11" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+  <div class="lbl">QUIZ · DOMANDA 10 DI 10</div>
+  <h1>Il podio</h1>
+  <div id="podio">
+    <div class="col" style="left:58px;height:640px" id="c2">
+      <div class="step" id="s2" style="height:330px;background:#2b3ddb">2</div>
+      <div class="who" id="n2" style="bottom:350px"><div class="av" style="background:#c9cbe0">L</div><div class="nm">Lucia</div><div class="pt"><span id="p2">0</span> punti</div></div>
+    </div>
+    <div class="col" style="left:301px;height:760px" id="c1">
+      <div class="step" id="s1" style="height:450px;background:var(--sun);color:var(--ink)">1</div>
+      <div class="who" id="n1" style="bottom:470px"><div class="av" style="background:var(--sun)">M</div><div class="nm">Marco</div><div class="pt"><span id="p1">0</span> punti</div></div>
+    </div>
+    <div class="col" style="left:544px;height:560px" id="c3">
+      <div class="step" id="s3" style="height:240px;background:#383a52">3</div>
+      <div class="who" id="n3" style="bottom:260px"><div class="av" style="background:#8a8da8">G</div><div class="nm">Giulia</div><div class="pt"><span id="p3">0</span> punti</div></div>
+    </div>
+  </div>
+  <div id="coriandoli"></div>
+</div>
+</div>
+<script>
+// I coriandoli: posizioni, colori e giri da un seme, sempre uguali
+let s = 1010
+const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296)
+const COLORS = ['#ffcb2e', '#2b3ddb', '#ffffff', '#8fa0ff', '#ffcb2e']
+const N = 46
+document.getElementById('coriandoli').innerHTML = Array.from({ length: N }, (_, i) =>
+  `<div class="cf" id="cf${i}" style="left:${(20 + rnd() * 782).toFixed(0)}px;background:${COLORS[i % COLORS.length]}"></div>`).join('')
+
+const tl = gsap.timeline({ paused: true })
+// I gradini salgono: terzo, secondo, primo
+const rise = (n, at, pts) => {
+  tl.fromTo('#s' + n, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.6, ease: 'power3.out', immediateRender: false }, at)
+  tl.fromTo('#n' + n, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.8)', immediateRender: false }, at + 0.35)
+  const p = { v: 0 }
+  tl.to(p, { v: pts, duration: 0.9, ease: 'power2.out', onUpdate: () => { document.getElementById('p' + n).textContent = Math.round(p.v).toLocaleString('it-IT') } }, at + 0.4)
+}
+gsap.set(['#s1', '#s2', '#s3'], { scaleY: 0, transformOrigin: '50% 100%' })
+gsap.set(['#n1', '#n2', '#n3'], { opacity: 0 })
+rise(3, 0.5, 840)
+rise(2, 1.5, 1120)
+rise(1, 2.6, 1460)
+tl.to('#n1 .av', { scale: 1.15, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' }, 3.3)
+// I coriandoli cadono girando
+for (let i = 0; i < N; i++) {
+  const at = 3.1 + rnd() * 1.6
+  const dur = 2.6 + rnd() * 1.6
+  tl.fromTo('#cf' + i, { y: 0, x: 0, rotation: rnd() * 180 }, { y: 1180, x: (rnd() - 0.5) * 160, rotation: `+=${(400 + rnd() * 500).toFixed(0)}`, duration: dur, ease: 'none', immediateRender: false }, at)
+}
+// Il podio scende
+tl.to('#podio', { opacity: 0, y: 40, duration: 0.5, ease: 'power2.in' }, 10.1)
+tl.set(['#s1', '#s2', '#s3'], { scaleY: 0 }, 10.6)
+tl.set(['#n1', '#n2', '#n3'], { opacity: 0 }, 10.6)
+tl.set('#podio', { opacity: 1, y: 0 }, 10.62)
+window.__timelines = window.__timelines || {}
+window.__timelines['main'] = tl
+</script>
+</body>
+</html>

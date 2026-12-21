@@ -1,0 +1,49 @@
+/* Arengo: carattere e colori del prodotto (apps/web/app/assets/css/main.css del repo arengo).
+   Lo copia in ogni clip media/arengo/sync.mjs, insieme ai font e ai loghi. */
+@font-face {
+  font-family: Atkinson;
+  src: url('fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url('fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+:root {
+  --ink: #15162e;
+  --soft: #565977;
+  --line: #d6d8e6;
+  --mist: #f3f4fa;
+  --track: #e6e8f3;
+  --blue: #2b3ddb;
+  --blue-deep: #1f2db0;
+  --blue-wash: #eceefc;
+  --sun: #ffcb2e;
+  --bad: #b3261e;
+  --ok: #1a7f4b;
+  /* la traccia delle barre sullo schermo scuro */
+  --dark-track: #383a52;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Atkinson, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.a { position: absolute; }
+
+/* Barra di stato e indicatore home, come gli schermi di CityFix */
+.status { position: absolute; left: 0; right: 0; top: 0; height: 150px; padding: 24px 88px 0; display: flex; align-items: center; justify-content: space-between; font-family: Inter, sans-serif; font-weight: 600; font-size: 44px; color: #fff; background: var(--ink); }
+.bars { display: flex; gap: 4px; align-items: flex-end; }
+.bars i { width: 8px; border-radius: 2px; background: #fff; }
+.home { position: absolute; left: 50%; bottom: 22px; width: 370px; height: 14px; margin-left: -185px; border-radius: 7px; background: var(--ink); }
+/* La pagina del telefono in px css (390 di larghezza), ingrandita sullo schermo 1080x2330 */
+.page { position: absolute; left: 0; top: 150px; width: 390px; height: 787.22px; transform: scale(2.76923); transform-origin: 0 0; overflow: hidden; background: #fff; color: var(--ink); }
+.bar-top { position: absolute; left: 0; right: 0; top: 0; height: 58px; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.bar-top img { height: 22px; display: block; }
+.bar-top .code { font-size: 20px; font-weight: 600; letter-spacing: .04em; }
+.tabs { position: absolute; left: 20px; right: 20px; height: 46px; border-radius: 10px; background: var(--mist); display: flex; padding: 4px; }
+.tabs b { flex: 1; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: var(--soft); border-radius: 7px; }
+.tabs b.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(21 22 46 / .12); }
+.btn { position: absolute; height: 52px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; display: grid; place-items: center; }
+/* Il dito che tocca: un cerchio che si stringe e un'onda */
+.tap { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(21 22 46 / .18); border: 2px solid rgb(21 22 46 / .35); opacity: 0; }

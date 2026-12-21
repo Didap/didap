@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<!-- Arengo, lo schermo del telefono per segno-telefono (1080x2330, 12 s, in loop): una domanda
+     «segno sull'immagine» sulla pianta di un parco disegnata qui. Si tocca il punto dove
+     mettere la panchina, il segno cade, si invia; poi arrivano i segni degli altri e una
+     macchia gialla mostra dove si addensano. Alla fine la mappa torna vuota. -->
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=2330" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="stylesheet" href="assets/arengo.css" />
+<style>
+html, body { width: 1080px; height: 2330px; overflow: hidden; background: #fff; }
+#root { position: relative; width: 100%; height: 100%; background: #fff; }
+.ev { left: 20px; top: 80px; font-size: 15px; color: var(--soft); }
+.h { left: 20px; right: 20px; top: 180px; font-size: 27px; font-weight: 800; line-height: 1.15; }
+.hint { left: 20px; top: 262px; font-size: 15px; color: var(--soft); white-space: nowrap; }
+.hint b { color: var(--ink); }
+.map { position: absolute; left: 20px; top: 292px; width: 350px; height: 330px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); background: #eef0f6; }
+.map svg.plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+.heat { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgb(255 203 46 / .75) 0%, rgb(255 203 46 / .35) 45%, rgb(255 203 46 / 0) 70%); }
+.mk { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); opacity: 0; }
+.pin { position: absolute; left: 252px; top: 104px; width: 28px; height: 38px; margin: -38px 0 0 -14px; opacity: 0; transform-origin: 50% 100%; }
+.ring { position: absolute; left: 252px; top: 104px; width: 40px; height: 14px; margin: -7px 0 0 -20px; border-radius: 50%; border: 2px solid var(--blue); opacity: 0; }
+.count { position: absolute; right: 30px; top: 302px; background: var(--ink); color: #fff; border-radius: 99px; padding: 4px 11px; font-size: 13px; font-weight: 700; opacity: 0; }
+.rxbar { position: absolute; left: 0; right: 0; top: 706px; bottom: 0; border-top: 1px solid var(--line); display: flex; justify-content: center; align-items: center; gap: 10px; background: #fff; }
+.rxbar b { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 22px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="2330">
+<div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-overflow>
+  <div class="status"><span>9:41</span><span class="bars"><i style="height: 11px"></i><i style="height: 17px"></i><i style="height: 22px"></i><i style="height: 28px"></i></span></div>
+  <div class="page">
+    <div class="bar-top"><img src="assets/logo-bianco.svg" alt="Arengo" /><span class="code">287 198</span></div>
+    <div class="a ev">Assemblea di quartiere</div>
+    <div class="tabs" style="top:108px"><b class="on">Vota</b><b>Domande (3)</b></div>
+    <div class="a h">Dove mettiamo<br />la panchina nuova?</div>
+    <div class="a hint" id="hint1">Tocca un punto sulla pianta</div>
+    <div class="a hint" id="hint2" style="opacity:0"><b>Segno registrato.</b> Ecco quelli della sala</div>
+    <div class="map">
+      <!-- La pianta del parco: viali, prato, laghetto, giochi e i palazzi intorno -->
+      <svg class="plan" viewBox="0 0 350 330">
+        <rect width="350" height="330" fill="#e6e8f3" />
+        <rect x="0" y="0" width="350" height="330" fill="#eef0f6" />
+        <g fill="#dfe2ee"><rect x="8" y="8" width="70" height="40" rx="4" /><rect x="88" y="8" width="96" height="40" rx="4" /><rect x="272" y="8" width="70" height="40" rx="4" /><rect x="8" y="282" width="120" height="40" rx="4" /><rect x="236" y="282" width="106" height="40" rx="4" /></g>
+        <path d="M0 62 H350 M0 268 H350 M196 0 V62" stroke="#fff" stroke-width="14" />
+        <path d="M20 78 H330 V252 H20 Z" fill="#cfe7d3" />
+        <ellipse cx="236" cy="150" rx="58" ry="34" fill="#c4d8ff" />
+        <path d="M20 200 C 90 190, 120 130, 170 120 S 300 100, 330 96" stroke="#f6f3e8" stroke-width="10" fill="none" stroke-linecap="round" />
+        <path d="M110 252 C 115 210, 150 190, 175 175" stroke="#f6f3e8" stroke-width="8" fill="none" stroke-linecap="round" />
+        <g fill="#9fcfa8"><circle cx="48" cy="104" r="13" /><circle cx="74" cy="96" r="10" /><circle cx="300" cy="226" r="14" /><circle cx="276" cy="236" r="9" /><circle cx="150" cy="226" r="11" /><circle cx="62" cy="236" r="12" /></g>
+        <rect x="56" y="140" width="46" height="34" rx="6" fill="#ffe9a8" />
+        <g fill="#8a8da8"><circle cx="70" cy="157" r="4" /><circle cx="88" cy="157" r="4" /></g>
+      </svg>
+      <div class="heat" id="heat1" style="left:214px;top:122px;width:200px;height:200px"></div>
+      <div class="heat" id="heat2" style="left:100px;top:200px;width:130px;height:130px"></div>
+      <div id="marks"></div>
+      <div class="ring" id="ring"></div>
+      <svg class="pin" id="pin" viewBox="0 0 28 38"><path d="M14 37 C 14 37, 2 22, 2 13.5 A 12 12 0 0 1 26 13.5 C 26 22, 14 37, 14 37 Z" fill="#2b3ddb" stroke="#fff" stroke-width="2" /><circle cx="14" cy="13.5" r="4.5" fill="#fff" /></svg>
+      <div class="count" id="count"><span id="n">1</span> segni</div>
+    </div>
+    <div class="btn" id="invia" style="left:20px;right:20px;top:638px;opacity:.45">Invia il segno</div>
+    <div class="rxbar"><b>👏</b><b>❤️</b><b>😄</b><b>😮</b><b>👍</b></div>
+    <div class="tap" id="tap1" style="left:272px;top:396px"></div>
+    <div class="tap" id="tap2" style="left:195px;top:664px"></div>
+  </div>
+  <div class="home"></div>
+</div>
+</div>
+<script>
+// I segni degli altri: due gruppi, vicino al laghetto e all'ingresso dei giochi, sempre uguali
+let s = 4242
+const rnd = () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296)
+const gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5
+const MARKS = []
+for (let i = 0; i < 40; i++) {
+  const g = i % 3 === 2 ? [100, 200, 22] : [214, 122, 34]
+  MARKS.push([g[0] + gauss() * g[2] * 2, g[1] + gauss() * g[2] * 1.5])
+}
+document.getElementById('marks').innerHTML = MARKS.map(([x, y], i) => `<div class="mk" id="m${i}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px"></div>`).join('')
+
+gsap.set('.heat', { xPercent: -50, yPercent: -50, scale: 0 })
+const tl = gsap.timeline({ paused: true })
+const tap = (id, at) => {
+  tl.fromTo(id, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 0.8, duration: 0.22, ease: 'power2.out', immediateRender: false }, at)
+  tl.to(id, { opacity: 0, scale: 1.3, duration: 0.3, ease: 'power1.out' }, at + 0.24)
+}
+// Il segno cade dove si tocca
+tap('#tap1', 0.9)
+tl.fromTo('#pin', { opacity: 0, y: -40, scaleY: 1 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.in', immediateRender: false }, 1.05)
+tl.to('#pin', { scaleY: 0.82, duration: 0.08, yoyo: true, repeat: 1 }, 1.4)
+tl.fromTo('#ring', { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 1.8, duration: 0.6, ease: 'power2.out', immediateRender: false }, 1.4)
+tl.to('#invia', { opacity: 1, duration: 0.2 }, 1.5)
+// Si invia
+tap('#tap2', 2.5)
+tl.to('#invia', { scale: 0.97, background: '#1f2db0', duration: 0.12, yoyo: true, repeat: 1 }, 2.62)
+tl.to('#invia', { opacity: 0.45, duration: 0.25 }, 2.95)
+tl.to('#hint1', { opacity: 0, duration: 0.2 }, 2.9)
+tl.to('#hint2', { opacity: 1, duration: 0.3 }, 3.05)
+tl.fromTo('#count', { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 3.1)
+// Arrivano gli altri, e la macchia cresce dove sono di più
+MARKS.forEach((_, i) => {
+  tl.fromTo('#m' + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, 3.3 + i * 0.12)
+})
+tl.to('#heat1', { scale: 1, duration: 4.2, ease: 'power1.out' }, 3.6)
+tl.to('#heat2', { scale: 1, duration: 3.6, ease: 'power1.out' }, 4.3)
+const n = { v: 1 }
+tl.to(n, { v: 41, duration: 40 * 0.12, ease: 'none', onUpdate: () => { document.getElementById('n').textContent = Math.round(n.v) } }, 3.3)
+// La mappa torna vuota
+tl.to(['#marks', '#heat1', '#heat2', '#pin', '#count', '#hint2'], { opacity: 0, duration: 0.45, ease: 'power2.in' }, 10.9)
+tl.to('#hint1', { opacity: 1, duration: 0.3 }, 11.4)
+window.__timelines = window.__timelines || {}
+window.__timelines['main'] = tl
+</script>
+</body>
+</html>

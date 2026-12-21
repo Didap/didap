@@ -103,6 +103,7 @@ onBeforeUnmount(() => {
       aria-hidden="true"
       tabindex="-1"
       @ended="onEnded"
+      @error="finish"
     />
     <button
       type="button"

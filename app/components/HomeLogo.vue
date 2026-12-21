@@ -57,6 +57,12 @@ async function play() {
   if (id === run) shown.value = true
 }
 
+// Un errore a metà corsa (il decoder del browser che si inceppa) non
+// lascia un fotogramma rotto al posto del logo
+function onError() {
+  if (video.value?.getAttribute('src')) end()
+}
+
 onMounted(play)
 onBeforeUnmount(end)
 </script>
@@ -81,6 +87,7 @@ onBeforeUnmount(end)
       disableremoteplayback
       aria-hidden="true"
       tabindex="-1"
+      @error="onError"
     />
   </h1>
 </template>
